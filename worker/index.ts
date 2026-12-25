@@ -1,3 +1,4 @@
+import type { Fetcher, RateLimit } from '@cloudflare/workers-types/experimental';
 import { handleLetter } from './letter.ts';
 
 export interface Env {
@@ -10,6 +11,6 @@ export default {
     const { pathname } = new URL(req.url);
     if (pathname === '/api/letter') return handleLetter(req, env);
     if (pathname.startsWith('/api/')) return new Response(null, { status: 404 });
-    return env.ASSETS.fetch(req);
+    return env.ASSETS.fetch(req as never) as unknown as Promise<Response>;
   }
 };

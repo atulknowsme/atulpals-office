@@ -26,7 +26,7 @@ export async function handleLetter(req: Request, env: Env, send: typeof fetch = 
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(3000),
       body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: body.token, remoteip: ip })
     });
-    if (!(await check.json<{ success: boolean }>()).success) return answer(403);
+    if (!(await check.json() as { success: boolean }).success) return answer(403);
     const mail = await send('https://api.resend.com/emails', {
       method: 'POST', signal: AbortSignal.timeout(4000),
       headers: { Authorization: `Bearer ${env.RESEND_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': body.id },

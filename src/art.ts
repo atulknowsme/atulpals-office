@@ -1,0 +1,17 @@
+/* Small drawings used inside the panels. */
+import type { Pic } from './content/index.ts';
+import { esc } from './dom.ts';
+export const REEL = '<g class="reel"><circle r="17" fill="#e9dfc4"/><circle r="6" fill="#1a1512"/><path d="M0-17V-9M14.7 8.5L7.8 4.5M-14.7 8.5L-7.8 4.5" stroke="#1a1512" stroke-width="4"/></g>';
+export const PAW = '<svg class="paw" viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="40" rx="14" ry="11"/><ellipse cx="11" cy="26" rx="6" ry="8"/><ellipse cx="23" cy="14" rx="6" ry="9"/><ellipse cx="38" cy="14" rx="6" ry="9"/><ellipse cx="50" cy="26" rx="6" ry="8"/></svg>';
+export const SEAL = '<svg class="wax" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3C64 1 70 11 82 16C95 23 91 36 97 50C101 64 88 70 83 82C76 95 63 90 50 97C36 101 30 88 18 83C4 76 10 63 3 50C-1 36 12 30 17 18C24 5 37 10 50 3Z" fill="#a90f24"/><circle cx="50" cy="50" r="31" fill="#8c0a1c"/><circle cx="50" cy="50" r="31" fill="none" stroke="#d8445a" stroke-width="2"/><text x="50" y="65" text-anchor="middle" font-family="Abril Fatface,serif" font-size="42" fill="#cf3048">A</text></svg>';
+export const MARK: Record<string, string> = {
+  github: '<path transform="translate(8 8) scale(2)" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>',
+  linkedin: '<text x="24" y="37" text-anchor="middle" font-family="Libre Franklin,sans-serif" font-weight="800" font-size="36">in</text>', fiverr: '<text x="24" y="36" text-anchor="middle" font-family="Libre Franklin,sans-serif" font-weight="800" font-size="34">fi</text>',
+  instagram: '<g fill="none" stroke="currentColor" stroke-width="4"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="8"/></g><circle cx="33.500" cy="14.500" r="2.600"/>' };
+const ART: Record<string, string> = {
+  chart: '<path d="M10 82H150" /><path d="M22 82V56M46 82V44M70 82V60M94 82V32M118 82V20" stroke-width="13"/>', table: '<path d="M14 16H146V84H14ZM14 34H146M14 51H146M14 68H146M56 16V84M100 16V84"/>',
+  shop: '<path d="M22 40V84H138V40M12 40L26 16H134L148 40ZM42 84V56H70V84M88 56H122V72H88Z"/>', clock: '<circle cx="80" cy="50" r="36"/><path d="M80 26V50L98 60"/>',
+  bell: '<path d="M50 70C60 58 54 24 80 22C106 24 100 58 110 70ZM72 78Q80 88 88 78M34 30Q26 44 32 58M126 30Q134 44 128 58"/>', chat: '<path d="M14 16H94V52H44L30 66V52H14ZM76 60H146V86H132V96L120 86H76Z"/>', nest: '<path d="M12 10H148V90H12ZM12 26H148M52 40H124V80H52Z"/><circle cx="88" cy="60" r="4"/><ellipse cx="88" cy="60" rx="20" ry="8"/>', room: '<path d="M10 84H150M28 84L52 40L78 26M70 18L96 34L68 46ZM104 84V46H142V84"/>' };
+export const photo = (a: Pic): string => a.img
+  ? `<figure><img src="${a.img}" alt="${esc(a.cap)}" loading="lazy"><figcaption>${esc(a.cap)}</figcaption></figure>`
+  : `<figure><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M0 0H160V100H0Z" fill="#2f5d52"/><g fill="none" stroke="#f3efdf" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${ART[a.art ?? ''] ?? ''}</g></svg><figcaption>${esc(a.cap)}</figcaption></figure>`;

@@ -42,7 +42,7 @@ test('a refusal from the mail service is reported', async () => { mail = async (
 test('a mail service that cannot be reached is reported', async () => { mail = async () => { throw new Error('down for Asha'); }; expect((await handleLetter(post(good), env, send)).status).toBe(502); });
 
 test('other addresses go to the site files, and unknown api addresses are 404', async () => {
-  const ASSETS = { fetch: async () => new Response('page') } as unknown as Fetcher;
+  const ASSETS = { fetch: async () => new Response('page') } as unknown as Env["ASSETS"];
   expect(await (await worker.fetch(new Request(SITE + '/'), { ...env, ASSETS })).text()).toBe('page');
   expect((await worker.fetch(new Request(SITE + '/api/nope'), { ...env, ASSETS })).status).toBe(404);
 });

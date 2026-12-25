@@ -12,20 +12,21 @@ h1,h2{font-family:var(--show);font-weight:400;line-height:1.05;margin:0;text-wra
 small{font-size:14px}
 
 /* Controls: engraved brass plates, embossed label tape, card and folder tabs */
-:where(button:not(#pc *)){font:400 18px/1.15 var(--show);min-height:44px;padding:10px 20px;border:0;border-radius:3px;cursor:pointer;color:#2b1a05;text-shadow:0 1px 0 #ffeebb99;background:radial-gradient(circle at 8px 50%,#5d4010 2px,#fbe9b4 2.6px,transparent 3.4px),radial-gradient(circle at calc(100% - 8px) 50%,#5d4010 2px,#fbe9b4 2.6px,transparent 3.4px),var(--brush),var(--brass);box-shadow:inset 0 1px 0 #fff3c8,inset 0 -1px 0 #6a4a14,0 3px 6px #000a}
-:where(button:not(#pc *)):hover{filter:brightness(1.1)}
-:where(button:not(#pc *)):active{transform:translateY(1px)}
+:where(button:not(#pc *),a.btn){font:400 18px/1.15 var(--show);min-height:44px;padding:10px 20px;border:0;border-radius:3px;cursor:pointer;display:inline-block;text-decoration:none;color:#2b1a05;text-shadow:0 1px 0 #ffeebb99;background:radial-gradient(circle at 8px 50%,#5d4010 2px,#fbe9b4 2.6px,transparent 3.4px),radial-gradient(circle at calc(100% - 8px) 50%,#5d4010 2px,#fbe9b4 2.6px,transparent 3.4px),var(--brush),var(--brass);box-shadow:inset 0 1px 0 #fff3c8,inset 0 -1px 0 #6a4a14,0 3px 6px #000a}
+:where(button:not(#pc *),a.btn):hover{filter:brightness(1.1)}
+:where(button:not(#pc *),a.btn):active{transform:translateY(1px)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
 .tape,nav button{font:800 14px/1 "Libre Franklin","Mukta",system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;text-shadow:0 0 2px #fff9,0 1px 0 #0008;background:linear-gradient(#ffffff38,transparent 24%,transparent 78%,#0005),#1b1a1c;border-radius:2px;padding:10px 15px;box-shadow:0 3px 5px #000a}
 .play header{align-items:flex-start}
 header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;pointer-events:none;z-index:3}
 header b{font:400 21px/1 var(--show);color:#2b1a05;text-shadow:0 1px 0 #ffeebb99;padding:11px 24px;border-radius:3px;background:radial-gradient(circle at 10px 50%,#5d4010 2px,#fbe9b4 2.6px,transparent 3.4px),radial-gradient(circle at calc(100% - 10px) 50%,#5d4010 2px,#fbe9b4 2.6px,transparent 3.4px),var(--brush),var(--brass);box-shadow:inset 0 1px 0 #fff3c8,inset 0 -1px 0 #6a4a14,0 3px 6px #000a}
-header div{display:flex;gap:10px}header button{pointer-events:auto;flex:none}
+header div{display:flex;gap:10px}header :is(button,a){pointer-events:auto;flex:none}
 #folder,.card{font:17px/1.15 var(--type);color:var(--ink);text-shadow:none;box-shadow:0 3px 7px #000a}
 #folder{background:var(--fibre),linear-gradient(#dfbd78,#c79c52);clip-path:polygon(0 0,46% 0,52% 7px,100% 7px,100% 100%,0 100%);padding:15px 16px 9px}
 .card{background:var(--grain),#f0e4c4;border-radius:1px}
 #folder.bump{animation:bump .5s}
 @keyframes bump{40%{transform:scale(1.14) rotate(-2deg)}}
+#skip .short{display:none}
 .switch{display:flex;align-items:center;gap:9px;font:15px/1 var(--type);color:#e9d5a0;text-shadow:none;background:var(--hide),#1d130d;border-radius:4px;padding:8px 14px 8px 10px;box-shadow:inset 0 0 0 1px #6b4f22,0 3px 6px #000a}
 .switch::before{content:"";width:16px;height:28px;border-radius:8px;background:radial-gradient(circle at 50% 72%,#f8dc93 0 5px,#80601f 6px,transparent 6.6px),#070504;box-shadow:inset 0 0 0 1px #a7843c}
 .switch[aria-pressed=true]::before{background:radial-gradient(circle at 50% 28%,#fff0b8 0 5px,#b98a2d 6px,transparent 6.6px),#5a1412}
@@ -53,7 +54,7 @@ body:not(.keys,.flat) nav,nav:not(:focus-within):not(.flat nav){opacity:0;pointe
 #panel.on{transform:none;visibility:visible}#panel:focus{outline:0}
 #prop{position:relative;margin:auto 0;width:100%;filter:drop-shadow(0 22px 26px #000c)}
 #body{position:relative;padding:34px 32px;color:var(--ink)}
-#body h2{font-size:36px;margin:0 46px 12px 0}#body h3{font:400 24px/1.15 var(--show);margin:22px 0 4px}#body p{margin:0 0 12px}#body a{color:#7a1020}
+#body h2{font-size:36px;margin:0 46px 12px 0}#body h3{font:400 24px/1.15 var(--show);margin:22px 0 4px}#body p{margin:0 0 12px}#body a:not(.btn){color:#7a1020}
 #close{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px;padding:0;border-radius:50%;font:700 17px/1 "Libre Franklin","Mukta",sans-serif;background:var(--brush),var(--brass)}
 .facts{padding:0;margin:8px 0 12px;list-style:none}.facts li{padding:9px 0;border-bottom:1px dashed #7b5f3a88}.facts li:last-child{border:0}.facts b{display:block}.facts u{text-decoration:none;opacity:.78}
 .note{background:var(--grain),#f2e08e;color:#33260c;font:700 24px/1.15 var(--hand);padding:14px 18px 12px;transform:rotate(-1.2deg);box-shadow:0 7px 12px #0007;margin:14px 0!important}
@@ -216,11 +217,14 @@ body:has(#pc.on) #say{top:auto;bottom:110px}#pc:focus{outline:0}
  #panel{top:auto;width:100%;max-height:80%;padding:22px 12px 20px;transform:translateY(108%)}#prop{margin:0}#body{padding:26px 20px}#body h2{font-size:29px}
  [data-skin=ink] #body{padding:36px 26px;border-radius:26px}[data-skin=steel] #body{padding:30px 26px}[data-skin=typed] #body,[data-skin=letter] #body{padding:40px 22px 26px}[data-skin=cork] #body{border-width:10px;padding:22px 12px}[data-skin=kraft] #body{padding:36px 22px}
  [data-skin=stationery] #body{padding:32px 22px 26px}.stamps{display:grid;grid-template-columns:repeat(3,96px);justify-content:space-between;gap:12px 0}#body .stamps a{width:96px;padding:12px 2px 10px}.stamps span{font-size:12px;letter-spacing:-.03em}
- #match{gap:20px 26px}#match button{font-size:15px;padding:18px 10px 10px}.spines button{height:190px}.boxes small,#skip .long{display:none}#skip{text-transform:capitalize}.boxes button{font-size:18px;gap:9px}[data-skin=letter] .wax{width:78px;right:18px;bottom:236px}
- header{padding:10px}header b{font-size:17px;padding:10px 20px}.play header b,.play .switch span{display:none}.play header div{width:100%;justify-content:space-between}header button{font-size:15px;padding-left:12px;padding-right:12px}.play .switch{padding:8px 13px}
+ #match{gap:20px 26px}#match button{font-size:15px;padding:18px 10px 10px}.spines button{height:190px}.boxes small,#skip .long{display:none}#skip .short{display:inline}.boxes button{font-size:18px;gap:9px}[data-skin=letter] .wax{width:78px;right:18px;bottom:236px}
+ header{padding:10px}header b{font-size:17px;padding:10px 20px}.play header b,.play .switch span{display:none}.play header div{width:100%;justify-content:space-between}header :is(button,a){font-size:15px;padding-left:12px;padding-right:12px}.play .switch{padding:8px 13px}
  body:not(.play) header{flex-wrap:wrap}
  #scrim{background:linear-gradient(transparent 25%,#04100df5 72%)}#intro p{font-size:17px}#say{top:70px}
  .win{left:1%!important;width:98%}#sheet{font-size:17px}.photos{width:42%;margin:0 -8px 8px 14px}.icon{font-size:13px}
  #desk .icons{grid-auto-columns:92px}
 }
 .calm *,.calm *::before{transition:none!important;animation:none!important}
+#lemail{width:100%;border:0;border-bottom:1px solid #7d93a5;border-radius:0;color:#1f2f5c;font:500 26px/36px var(--hand);background:transparent;padding:0 4px;flex:1}
+#lemail::placeholder{color:#5d6885;opacity:1}#lemail:focus-visible{outline:2px solid #1f3a6b;outline-offset:4px}
+.sig{flex-wrap:wrap}.sig input{min-width:180px}.trap{position:absolute;left:-9999px}.fine{font-size:15px;margin-top:12px!important}#robot:empty{display:none}#robot{margin-top:12px}
