@@ -1,52 +1,70 @@
+/* Starts the office and turns clicks and keys into moves. */
 import './fonts.css';
 import './style.css';
-import { app, calm } from './app.ts';
+import { app } from './app.ts';
+import { drawStrings, pickProblem, pressKey, pullBook, tieTo } from './clues.ts';
 import { content } from './content/index.ts';
+import { bindComputer, computerOpen } from './desktop.ts';
 import { $, paintTextures } from './dom.ts';
+import { dayNumber } from './games/sweeper-rules.ts';
 import { langFromPath, setLang, t } from './i18n.ts';
-import { bindLetter, copyLetter, letterView, loadDraft } from './letter.ts';
-import { hidePanel, say, show } from './panel.ts';
-import { createGraphics, type Level } from './quality.ts';
-import type { Room } from './room/scene.ts';
-import { bindSettings, settingsView } from './settings.ts';
-import { applySound } from './sound.ts';
+import { copyLetter, loadDraft, whenLetterEnds } from './letter.ts';
+import { applySettings, closePaper, examine, leave, loadRoom, nav, openProject, standUp, turnPage } from './office.ts';
+import { say } from './panel.ts';
+import { finishTyping, isTyping, paperOpen } from './paper.ts';
+import { applySound, sfx } from './sound.ts';
 
 app.lang = langFromPath(location.pathname); app.c = content[app.lang];
 await setLang(app.lang);
-paintTextures(); loadDraft();
+paintTextures(); loadDraft(); applySettings(); nav(); welcomeBack(); bindComputer();
+whenLetterEnds(r => { if (r.kind === 'sent') { sfx('paper'); setTimeout(sfx, 450, 'pin'); } });
 
-const net = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-let room: Room | null = null, level: Level | null = null;
-const graphics = createGraphics(
-  { memory: net.deviceMemory, cores: net.hardwareConcurrency, touch: matchMedia('(pointer:coarse)').matches, saveData: !!net.connection?.saveData },
-  devicePixelRatio, (l, name) => { level = l; document.documentElement.dataset.level = name; room?.setLevel(l); });
-const applySettings = () => { document.body.classList.toggle('calm', calm()); graphics.choose(app.store.data.settings.graphics); };
-applySettings();
-
-const nav = () => { $('#nav').innerHTML = `<button id="go-letter" data-go="letter">${t('clue.letter')}</button>`; };
-function examine(k: string) {
-  app.visit++;
-  if (k === 'letter') { show(k, 'stationery', letterView()); bindLetter($('#body')); }
-  if (k === 'settings') { show(k, 'fuse', settingsView()); bindSettings($('#body'), () => { applySettings(); applySound(); }); }
+function welcomeBack(): void {
+  const { got, sweep } = app.store.data; if (!got.size) return; const closed = got.has('safe');
+  $('#start').textContent = closed ? t('intro.look') : t('intro.continue', { n: got.size });
+  $('#lead').textContent = t(!closed ? 'intro.back' : sweep.last === dayNumber(new Date()) ? 'intro.closedDone' : 'intro.closedNew');
+  $('#direct').hidden = !got.has('computer');
 }
-function leave() { const was = app.opened; app.visit++; hidePanel(); $(was === 'settings' ? '#tools' : '#go-' + was)?.focus({ preventScroll: true }); }
+function begin(): void { applySound(); document.body.classList.add('play'); app.store.data.started ||= Date.now(); app.store.save(); nav(); }
 
 document.addEventListener('click', e => {
-  const b = (e.target as Element).closest('button'); if (!b) return;
-  if (b.id === 'start') { document.body.classList.add('play'); applySound(); nav(); return; }
-  if (b.id === 'tools') return examine('settings');
-  if (b.id === 'close') return leave();
-  if (b.dataset.letter === 'copy') return void copyLetter();
-  if (b.dataset.go) examine(b.dataset.go);
+  const at = e.target as Element; if (at.id === 'panel') return leave();
+  if (at.closest('#sheet')) { if (!at.closest('a')) finishTyping(); return; }
+  const b = at.closest('button'); if (!b) return; const d = b.dataset;
+  switch (b.id) {
+    case 'start': begin(); return say(t(app.store.data.got.size ? 'say.welcome' : matchMedia('(pointer:coarse)').matches ? 'say.startTouch' : 'say.startMouse'));
+    case 'direct': begin(); return void examine('computer');
+    case 'tools': return void examine('settings');
+    case 'folder': return void examine('folder');
+    case 'close': return leave();
+    case 'pclose': return closePaper();
+    case 'prev': return turnPage(-1);
+    case 'nextp': return turnPage(1);
+  }
+  if (d.letter === 'copy') return void copyLetter();
+  if (d.go) { standUp(true); return void examine(d.go); }
+  if (d.p) { standUp(true); return openProject(+d.p, app.opened === 'folder' ? 'folder' : 'shelf'); }
+  if (d.force) { app.store.data.open.add(+d.force); app.store.save(); sfx('crack'); return openProject(+d.force); }
+  if (d.off) { sfx('click'); return leave(); }
+  if (d.l) return pickProblem(+d.l, b);
+  if (d.r) return tieTo(+d.r);
+  if (d.book) return pullBook(+d.book, b);
+  if (d.k) pressKey(d.k);
 });
-addEventListener('keydown', e => { if (e.key === 'Tab') document.body.classList.add('keys'); if (e.key === 'Escape' && app.opened) leave(); }, true);
-document.body.classList.add('ready');
 
-/** Without 3D, the list of objects becomes the menu. */
-function flat() { document.body.classList.add('flat'); nav(); say(t('say.no3d')); }
-try {
-  const { buildRoom } = await import('./room/scene.ts');
-  room = await buildRoom($<HTMLCanvasElement>('#room'), { store: app.store, content: app.c, level: level!, onPick: k => { if (k) examine(k); else leave(); }, onLost: flat, onFrame: graphics.frame });
-  room.setLevel(level!); // the visitor may have changed it while the room loaded
-  Object.assign(window, { office: room }); // for the browser tests, and for looking around in the console
-} catch (e) { console.error(e); flat(); }
+addEventListener('keydown', e => { if (e.key === 'Tab') document.body.classList.add('keys'); }, true);
+addEventListener('pointerdown', () => document.body.classList.remove('keys'), true);
+addEventListener('keydown', e => {
+  if (computerOpen()) return;
+  if (paperOpen()) {
+    if (e.key === 'Escape') closePaper(); else if (e.key === 'ArrowRight') turnPage(1); else if (e.key === 'ArrowLeft') turnPage(-1);
+    else if (isTyping() && !['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) { e.preventDefault(); finishTyping(); }
+    return;
+  }
+  if (e.key === 'Escape' && app.opened) leave();
+  if (app.opened === 'safe' && /^\d$/.test(e.key)) $('#k' + e.key)?.click();
+});
+addEventListener('resize', drawStrings);
+
+document.body.classList.add('ready');
+await loadRoom();

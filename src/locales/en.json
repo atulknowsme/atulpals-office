@@ -14,7 +14,7 @@
     "welcome": "Welcome back. Your case file is as you left it.", "newPage": "New page in the case file: {{page}}",
     "plainBulb": "An ordinary bulb. The socket would take a different one.", "uv": "Ultraviolet on. There is writing on the wall.",
     "safePower": "The safe hums. Its keypad has power.", "doubleClick": "Double-click to open",
-    "noPc": "The computer did not load. Refresh the page to try again.", "no3d": "The 3D room cannot run here. The buttons below open everything in it."
+    "no3d": "The 3D room cannot run here. The buttons below open everything in it."
   },
   "clue": { "phone": "Phone", "board": "Evidence board", "books": "Books", "lamp": "Lamp", "computer": "Old computer", "cat": "The cat", "safe": "Safe", "letter": "Write to me", "shelf": "Projects" },
   "title": { "phone": "Who is this?", "board": "The projects", "books": "The skills", "lamp": "The career path", "computer": "How I work", "cat": "The person", "safe": "What's next" },
