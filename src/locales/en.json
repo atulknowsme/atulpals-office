@@ -13,7 +13,7 @@
     "startMouse": "Click what glints. The phone is blinking.", "startTouch": "Drag to look around. Tap what glints. The phone is blinking.",
     "welcome": "Welcome back. Your case file is as you left it.", "newPage": "New page in the case file: {{page}}",
     "plainBulb": "An ordinary bulb. The socket would take a different one.", "uv": "Ultraviolet on. There is writing on the wall.",
-    "safePower": "The safe hums. Its keypad has power.", "doubleClick": "Double-click to open",
+    "safePower": "The safe hums. Its keypad has power.", "notSent": "Your letter was not sent. It is safe on this device: open the letter to try again.", "doubleClick": "Double-click to open",
     "no3d": "The 3D room cannot run here. The buttons below open everything in it."
   },
   "clue": { "phone": "Phone", "board": "Evidence board", "books": "Books", "lamp": "Lamp", "computer": "Old computer", "cat": "The cat", "safe": "Safe", "letter": "Write to me", "shelf": "Projects" },
@@ -55,7 +55,7 @@
     "summary": "About", "experience": "Experience", "projects": "Projects", "skills": "Skills", "education": "Education", "certificate": "Certificate", "looking": "Looking for", "contact": "Contact",
     "pdf": "Download PDF", "office": "Visit the office", "all": "All projects"
   },
-  "ending": { "closed": "Case closed", "title": "What's next", "looking": "I'm looking for: {{want}}", "tally": "{{n}} of 7 pages, {{min}} min {{sec}} s", "write": "Write back to me", "resume": "See the résumé", "play": "Play on the computer" },
+  "ending": { "tallyLong": "{{n}} of 7 pages", "closed": "Case closed", "title": "What's next", "looking": "I'm looking for: {{want}}", "tally": "{{n}} of 7 pages, {{min}} min {{sec}} s", "write": "Write back to me", "resume": "See the résumé", "play": "Play on the computer" },
   "letter": {
     "title": "Write to me", "dear": "Dear {{name}},", "placeholder": "A project, a job, a question, or just hello", "yours": "Yours,", "yourName": "Your name", "reply": "Write back to me at", "yourEmail": "you@example.com",
     "send": "Seal and send", "sending": "Sealing it", "privacy": "Your letter goes to my inbox. This site keeps no copy.", "find": "Or find me here", "trap": "Leave this empty",

@@ -10,6 +10,7 @@ import { CLUES, type Clue } from './state.ts';
 /** The object each panel looks like; the style sheet draws it. */
 export const SKIN: Record<string, string> = { phone: 'machine', board: 'cork', books: 'shelfbook', lamp: 'ink', cat: 'form', safe: 'steel', shelf: 'drawer', folder: 'manila' };
 const data = () => app.store.data;
+const LONG = 3 * 60 * 60 * 1000;
 /** The words about Atul, safe to put in a page */
 const words = () => escaped(app.c);
 const first = () => words().name.split(' ')[0]!;
@@ -35,8 +36,9 @@ export const caseFile = (): string => `<div class="pages">${CLUES.map(k => data(
 export const bookPage = (b: Book): string => `<div class="leaf" style="--c:${b.colour}"><h3>${b.title}</h3><p>${b.skills}.</p><p>${b.used}</p><p class="stamp">${b.shape} ${b.digit}</p></div>`;
 
 function ending(): string {
-  const p = data(), s = Math.max(1, Math.round((p.finished - p.started) / 1000));
-  return `<div class="closed">${t('ending.closed')}</div><h2>${t('ending.title')}</h2><p class="hand">${words().next.note}</p><p>${t('ending.looking', { want: words().next.want })}</p>${contact()}<p class="hand by">${first()}</p>${SEAL}<p class="tally">${t('ending.tally', { n: p.got.size, min: Math.floor(s / 60), sec: s % 60 })}</p><div class="row"><button data-go="letter">${t('ending.write')}</button><a class="btn tape" href="${here('resume/')}">${t('ending.resume')}</a><button data-go="computer" class="tape">${t('ending.play')}</button></div>`;
+  // Over several visits, the clock on the wall says nothing about the time spent
+  const p = data(), long = p.finished - p.started > LONG, s = Math.max(1, Math.round((p.finished - p.started) / 1000));
+  return `<div class="closed">${t('ending.closed')}</div><h2>${t('ending.title')}</h2><p class="hand">${words().next.note}</p><p>${t('ending.looking', { want: words().next.want })}</p>${contact()}<p class="hand by">${first()}</p>${SEAL}<p class="tally">${t(long ? 'ending.tallyLong' : 'ending.tally', { n: p.got.size, min: Math.floor(s / 60), sec: s % 60 })}</p><div class="row"><button data-go="letter">${t('ending.write')}</button><a class="btn tape" href="${here('resume/')}">${t('ending.resume')}</a><button data-go="computer" class="tape">${t('ending.play')}</button></div>`;
 }
 
 export const VIEWS: Record<string, () => string> = {

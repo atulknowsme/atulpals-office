@@ -1,6 +1,8 @@
 /* Small helpers for the page. */
 export const $ = <T extends Element = HTMLElement>(s: string, from: ParentNode = document): T => from.querySelector<T>(s)!;
 export const $$ = <T extends Element = HTMLElement>(s: string, from: ParentNode = document): T[] => [...from.querySelectorAll<T>(s)];
+/** While something fills the screen, nothing behind it can be reached. `null` uncovers everything. */
+export function cover(id: string | null): void { for (const e of document.body.children) if (e.id !== 'say') e.toggleAttribute('inert', id !== null && e.id !== id); }
 export const wait = (ms: number): Promise<void> => new Promise(r => setTimeout(r, ms));
 export const esc = (s: string): string => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const done = new WeakMap<object, unknown>();

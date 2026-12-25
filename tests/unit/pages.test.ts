@@ -48,3 +48,7 @@ test('a live build needs the real address', () => {
   let out = ''; try { execFileSync(process.execPath, ['scripts/check-content.ts', '--live'], { env: { ...process.env, SITE_URL: '' }, stdio: 'pipe' }); } catch (e) { out = String((e as { stderr: Buffer }).stderr); }
   expect(out).toContain('SITE_URL');
 });
+test("a live build refuses Cloudflare's test key", () => {
+  const run = (key: string) => { try { execFileSync(process.execPath, ['scripts/check-content.ts', '--live'], { env: { ...process.env, SITE_URL: SITE, VITE_TURNSTILE_KEY: key }, stdio: 'pipe' }); return ''; } catch (e) { return String((e as { stderr: Buffer }).stderr); } };
+  expect(run('')).toContain('VITE_TURNSTILE_KEY'); expect(run('1x00000000000000000000AA')).toContain('VITE_TURNSTILE_KEY'); expect(run('0x4AAAAAAAexample')).not.toContain('VITE_TURNSTILE_KEY');
+});

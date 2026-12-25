@@ -1,6 +1,6 @@
 /* A project as a typewritten page. It types itself the first time, and is finished after that. */
 import { app, calm } from './app.ts';
-import { $ } from './dom.ts';
+import { $, cover } from './dom.ts';
 import { typed } from './i18n.ts';
 import { projectSheet } from './sheets.ts';
 import { sfx } from './sound.ts';
@@ -11,13 +11,13 @@ let finish: (() => void) | null = null;
 export const paperOpen = (): boolean => $('#paper').classList.contains('on');
 export const isTyping = (): boolean => finish !== null;
 export const finishTyping = (): void => finish?.();
-export function hidePaper(): void { finish?.(); $('#paper').classList.remove('on'); }
+export function hidePaper(): void { finish?.(); $('#paper').classList.remove('on'); cover(null); }
 
 export function showPaper(i: number): void {
   const p = app.c.projects[i]!, sheet = $('#sheet'), paper = $('#paper'), { read } = app.store.data, first = !read.has(i); finish?.();
   sheet.innerHTML = projectSheet(p, i, false);
   sheet.style.animation = 'none'; void sheet.offsetWidth; sheet.style.animation = ''; // plays the arrival again
-  paper.classList.add('on'); $('#say').classList.remove('on'); paper.scrollTop = 0; paper.focus({ preventScroll: true });
+  paper.classList.add('on'); cover('paper'); $('#say').classList.remove('on'); paper.scrollTop = 0; paper.focus({ preventScroll: true });
   read.add(i); app.store.save();
   if (first && !calm()) typeOut(sheet);
 }

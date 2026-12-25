@@ -24,6 +24,7 @@ export function tieTo(i: number): void {
   if (left === null) return message(t('board.pickLeft'), true);
   if (left !== i) return message(++tries > 1 ? t('board.wrongHint', { fix: projects[left]!.fix! }) : t('board.wrong'), true);
   left = null; pinned.add(i); open.add(i); app.store.save(); drawStrings(); message(t('board.right', { name })); sfx('pin'); setTimeout(sfx, 500, 'crack');
+  if (pinned.size === 3) find('board'); // at once, so leaving early cannot lose it
   const v = ++app.visit; setTimeout(() => { if (v === app.visit) openProject(i, 'board'); }, calm() ? 300 : 1300);
 }
 export function drawStrings(): void {

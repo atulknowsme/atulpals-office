@@ -32,6 +32,7 @@ function merge(into: Record<string, unknown>, saved: unknown): void {
 export function createStore(storage: Storage | null): Store {
   const data = fresh();
   try { merge(data as unknown as Record<string, unknown>, JSON.parse(storage?.getItem(KEY) ?? '{}')); } catch { /* blocked or damaged: a new game */ }
+  if (data.pinned.size === 3) data.got.add('board'); // saved between the last match and its clue
   const store: Store = {
     data,
     solve(c) { if (data.got.has(c)) return false; data.got.add(c); store.save(); return true; },

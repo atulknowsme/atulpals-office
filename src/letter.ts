@@ -4,7 +4,7 @@ import { app, storage } from './app.ts';
 import { MARK, SEAL } from './art.ts';
 import { $, esc, note } from './dom.ts';
 import { t } from './i18n.ts';
-import { show } from './panel.ts';
+import { say, show } from './panel.ts';
 
 export type SendResult = { kind: 'sent' } | { kind: 'fix'; problem: LetterProblem } | { kind: 'backup' };
 const PATIENCE = 8000;
@@ -24,28 +24,34 @@ export async function sendLetter(l: Letter, token: string, id: string, post: typ
 const $trap = () => typeof document === 'undefined' ? '' : $<HTMLInputElement>('#lweb')?.value ?? '';
 
 /* ---------- The draft stays in this browser until it is sent ---------- */
-const DRAFT = 'atul-office-letter', EMPTY = { text: '', from: '', email: '', id: '' };
-let draft = { ...EMPTY }, tried = false;
-export function loadDraft(): void { try { const d = JSON.parse(storage()?.getItem(DRAFT) ?? '{}'); for (const k of ['text', 'from', 'email', 'id'] as const) if (typeof d[k] === 'string') draft[k] = d[k]; } catch { /* nothing saved */ } }
+/** `id` stands for one version of the letter, and `sent` is that version. A retry cannot arrive twice, but an edited letter can. */
+const DRAFT = 'atul-office-letter', EMPTY = { text: '', from: '', email: '', id: '', sent: '' };
+let draft = { ...EMPTY };
+export function loadDraft(): void { try { const d = JSON.parse(storage()?.getItem(DRAFT) ?? '{}'); for (const k of ['text', 'from', 'email', 'id', 'sent'] as const) if (typeof d[k] === 'string') draft[k] = d[k]; } catch { /* nothing saved */ } }
 function saveDraft() { try { storage()?.setItem(DRAFT, JSON.stringify(draft)); } catch { /* still in memory */ } }
 function read() {
-  // An id stands for one version of the letter, so a retry cannot arrive twice but an edited letter can
-  if (tried) { draft.id = ''; tried = false; }
   Object.assign(draft, { text: $<HTMLTextAreaElement>('#ltext').value, from: $<HTMLInputElement>('#lfrom').value, email: $<HTMLInputElement>('#lemail').value }); saveDraft();
 }
 
 /* ---------- Cloudflare's robot check, loaded only when the letter opens ---------- */
 interface Turnstile { render(el: Element, o: object): string; remove(id: string): void }
 const KEY = import.meta.env?.VITE_TURNSTILE_KEY ?? '1x00000000000000000000AA'; // Cloudflare's public test key
-let token: Promise<string | null> = Promise.resolve(null), script: Promise<void> | undefined, widget = '';
+let token: string | null = null, blocked = false, arrived = () => {}, script: Promise<void> | undefined, widget = '';
 const api = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
 function askRobotCheck() {
   script ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = () => ok(); s.onerror = () => { script = undefined; s.remove(); no(new Error('blocked')); }; document.head.append(s); });
-  token = script.then(() => new Promise<string | null>(done => {
-    const at = $('#robot'); if (!at || !api()) return done(null);
+  token = null; blocked = false;
+  script.then(() => {
+    const at = $('#robot'); if (!at || !api()) return;
     if (widget) try { api()!.remove(widget); } catch { /* already gone with the old panel */ }
-    widget = api()!.render(at, { sitekey: KEY, theme: 'light', appearance: 'interaction-only', language: app.lang, callback: done, 'error-callback': () => done(null) });
-  })).catch(() => null);
+    // The widget renews its token every few minutes, and tries again by itself after an error
+    widget = api()!.render(at, { sitekey: KEY, theme: 'light', appearance: 'interaction-only', language: app.lang, callback: (k: string) => { token = k; arrived(); }, 'expired-callback': () => { token = null; }, 'error-callback': () => { token = null; } });
+  }).catch(() => { blocked = true; arrived(); });
+}
+/** The newest token, waiting for one if needed. Each token works once. */
+async function takeToken(): Promise<string | null> {
+  if (!token && !blocked) await Promise.race([new Promise<void>(r => { arrived = r; }), new Promise(r => setTimeout(r, PATIENCE))]);
+  const k = token; token = null; return k;
 }
 
 /* ---------- What the visitor sees ---------- */
@@ -67,14 +73,14 @@ export function bindLetter(root: HTMLElement): void {
     const fix = (p: LetterProblem) => { $('#msg').innerHTML = note(t('letter.problem.' + p), true); $({ text: '#ltext', from: '#lfrom', email: '#lemail' }[p]).focus(); };
     const problem = checkLetter(draft); if (problem) return fix(problem);
     busy = true; const b = $('[data-letter=send]', form), here = app.visit; b.setAttribute('aria-disabled', 'true'); b.textContent = t('letter.sending');
-    draft.id ||= newId(); saveDraft();
-    const letter = { text: draft.text, from: draft.from, email: draft.email };
-    const key = await Promise.race([token, new Promise<null>(r => setTimeout(r, PATIENCE, null))]);
+    const letter = { text: draft.text, from: draft.from, email: draft.email }, version = JSON.stringify(letter);
+    if (draft.sent !== version) { draft.id = newId(); draft.sent = version; } saveDraft();
+    const key = await takeToken();
     const r: SendResult = key === null ? { kind: 'backup' } : await sendLetter(letter, key, draft.id);
-    tried = true; busy = false;
-    if (r.kind === 'sent') { draft = { ...EMPTY }; tried = false; saveDraft(); }
+    busy = false;
+    if (r.kind === 'sent') { draft = { ...EMPTY }; saveDraft(); }
     onResult(r);
-    if (here !== app.visit || app.opened !== 'letter') return; // the visitor has moved on
+    if (here !== app.visit || app.opened !== 'letter') return say(t(r.kind === 'sent' ? 'letter.sentTitle' : 'say.notSent')); // the visitor has moved on
     if (r.kind === 'fix') { b.removeAttribute('aria-disabled'); b.textContent = t('letter.send'); askRobotCheck(); return fix(r.problem); }
     show('letter', 'stationery', r.kind === 'sent' ? sentView(letter.email) : backupView());
   });

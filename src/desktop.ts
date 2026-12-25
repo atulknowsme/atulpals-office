@@ -1,6 +1,6 @@
 /* The old computer: start-up, login, and a small desktop with windows. */
 import { app, calm } from './app.ts';
-import { $, $$, escaped, wait } from './dom.ts';
+import { $, $$, cover, escaped, wait } from './dom.ts';
 import { cableRun } from './games/snake.ts';
 import { bugSweeper } from './games/sweeper.ts';
 import { lines, t } from './i18n.ts';
@@ -31,13 +31,13 @@ export const computerOpen = (): boolean => $('#pc').classList.contains('on');
 /* ---------- Switching on and logging in ---------- */
 export async function openComputer(h: Host): Promise<void> {
   host = h; const pc = $('#pc'), glass = $('#glass'), v = ++turn, stale = () => v !== turn || !computerOpen(), known = data().got.has('computer');
-  pc.classList.add('on'); pc.focus({ preventScroll: true }); if (running) return refreshFile();
+  pc.classList.add('on'); cover('pc'); pc.focus({ preventScroll: true }); if (running) return refreshFile();
   const boot = document.createElement('div'); boot.className = 'boot'; boot.setAttribute('role', 'status'); glass.replaceChildren(boot);
   for (const l of [...lines('pc.boot'), t(known ? 'pc.welcome' : 'pc.locked')]) { boot.textContent += l + '\n'; await wait(calm() ? 0 : 330); if (stale()) return; }
   await wait(calm() ? 0 : 450); if (stale()) return;
   if (known) desktop(); else login();
 }
-export function closeComputer(quiet = false): void { $('#pc').classList.remove('on'); turn++; host.stoodUp(quiet); }
+export function closeComputer(quiet = false): void { $('#pc').classList.remove('on'); cover(null); turn++; host.stoodUp(quiet); }
 
 function login(): void {
   let wrong = 0;
@@ -61,8 +61,9 @@ const windows = () => $$('#desk .win');
 const topWindow = () => windows().filter(w => !w.hidden).sort((a, b) => +b.style.zIndex - +a.style.zIndex)[0];
 function raise(w: HTMLElement): void { w.hidden = false; w.style.zIndex = String(++front); taskbar(); }
 function taskbar(): void {
-  const top = topWindow(); for (const w of windows()) w.classList.toggle('top', w === top);
+  const top = topWindow(), had = (document.activeElement as HTMLElement | null)?.dataset.win; for (const w of windows()) w.classList.toggle('top', w === top);
   $('#wins').innerHTML = windows().map(w => `<button class="key ${w === top ? 'on' : ''}" data-win="${w.dataset.id}">${APPS[w.dataset.id!]!.name()}</button>`).join('');
+  if (had) $(`#wins [data-win=${had}]`)?.focus({ preventScroll: true });
 }
 function closeWindow(w: HTMLElement): void { const { id } = w.dataset; w.remove(); taskbar(); $(topWindow() ? '#desk .win.top button' : '#i-' + id)?.focus({ preventScroll: true }); }
 function refreshFile(): void { const f = $('#w-file .in'); if (f) f.innerHTML = APPS.file!.html!(); }
@@ -78,7 +79,10 @@ function openApp(k: string): void {
   raise(w); ($('[tabindex="0"]', el) ?? $('button', el) ?? $('.bar button', w)).focus({ preventScroll: true });
 }
 
-/* ---------- Clicks, keys and dragging ---------- */
+/** Escape closes the front window, or else stands up. */
+export function escapeComputer(): void { const w = running && topWindow(); if (w) closeWindow(w); else closeComputer(); }
+
+/* ---------- Clicks and dragging ---------- */
 export function bindComputer(): void {
   const pc = $('#pc'); let tapped = '', tappedAt = 0, reminder = 0, drag: { w: HTMLElement; x: number; y: number } | null = null;
   setInterval(tick, 5000);
@@ -91,7 +95,7 @@ export function bindComputer(): void {
       else { tapped = d.app; tappedAt = Date.now(); clearTimeout(reminder); reminder = window.setTimeout(() => { if (tapped === d.app) say(t('say.doubleClick')); }, 900); }
     }
     if (d.win) { const x = $('#w-' + d.win); if (x === topWindow()) { x.hidden = true; taskbar(); } else raise(x); }
-    if (d.min) { $('#w-' + d.min).hidden = true; taskbar(); }
+    if (d.min) { $('#w-' + d.min).hidden = true; taskbar(); $(`#wins [data-win=${d.min}]`).focus({ preventScroll: true }); }
     if (d.x) closeWindow($('#w-' + d.x));
     if (d.pcx) closeComputer();
     if (d.down) { running = false; const v = turn; $('#glass').innerHTML = `<div class="boot">${t('pc.bye')}</div>`; setTimeout(() => { if (v === turn && computerOpen()) closeComputer(); }, calm() ? 300 : 1100); }
@@ -100,7 +104,6 @@ export function bindComputer(): void {
     if (d.reset === '1') { d.reset = 'sure'; b.textContent = t('pc.resetSure'); }
     else if (d.reset) { app.store.reset(); location.reload(); }
   });
-  pc.addEventListener('keydown', e => { if (e.key !== 'Escape') return; e.stopPropagation(); const w = running && topWindow(); if (w) closeWindow(w); else closeComputer(); });
   pc.addEventListener('pointerdown', e => {
     const at = e.target as Element, bar = at.closest('.bar'), w = bar?.parentElement; if (!bar || !w || w.id === 'lf' || at.closest('button')) return;
     raise(w); drag = { w, x: e.clientX - w.offsetLeft, y: e.clientY - w.offsetTop }; bar.setPointerCapture(e.pointerId);

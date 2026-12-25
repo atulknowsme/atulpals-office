@@ -116,7 +116,6 @@ export function openProject(i: number, back = 'shelf'): void {
 }
 export function closePaper(): void {
   hidePaper(); room?.pullBox(-1); page = -1; void examine(backTo);
-  const { pinned, got } = app.store.data; if (pinned.size === 3 && !got.has('board')) void walk(900).then(() => find('board'));
 }
 export function turnPage(by: 1 | -1): void {
   const n = app.c.projects.length; let i = page; do i = (i + by + n) % n; while (isSealed(i, app.store.data));

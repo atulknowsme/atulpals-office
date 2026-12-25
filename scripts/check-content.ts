@@ -17,5 +17,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const { content } = await import('../src/content/index.ts'), live = process.argv.includes('--live');
   const found = builtLangs().flatMap(l => contentProblems(content[l]).map(p => `${l}: ${p}`));
   if (live && !process.env.SITE_URL?.startsWith('https://')) found.push('SITE_URL must hold the address of the site, starting with https://');
+  if (live && !process.env.VITE_TURNSTILE_KEY?.startsWith('0x')) found.push('VITE_TURNSTILE_KEY must hold the real Turnstile site key; the test key would block every letter');
   if (found.length) { (live ? console.error : console.warn)(`${live ? 'Cannot go live' : 'Before going live'}:\n  ${found.join('\n  ')}`); if (live) process.exit(1); }
 }

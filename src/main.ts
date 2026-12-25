@@ -5,7 +5,7 @@ import './style.css';
 import { app } from './app.ts';
 import { drawStrings, pickProblem, pressKey, pullBook, tieTo } from './clues.ts';
 import { content } from './content/index.ts';
-import { bindComputer, computerOpen } from './desktop.ts';
+import { bindComputer, computerOpen, escapeComputer } from './desktop.ts';
 import { $ } from './dom.ts';
 import { dayNumber } from './games/sweeper-rules.ts';
 import { langFromPath, pathInLang, setLang, t } from './i18n.ts';
@@ -36,12 +36,15 @@ function offerHindi(): void {
 }
 function begin(): void { applySound(); document.body.classList.add('play'); app.store.data.started ||= Date.now(); app.store.save(); nav(); }
 
+let pressed: EventTarget | null = null;
+addEventListener('pointerdown', e => { pressed = e.target; }, true);
 document.addEventListener('click', e => {
-  const at = e.target as Element; if (at.id === 'panel') return leave();
+  // Beside the panel, a full click puts it down. A drag that only ends there does not.
+  const at = e.target as Element; if (at.id === 'panel') { if (pressed === at) leave(); return; }
   if (at.closest('#sheet')) { if (!at.closest('a')) finishTyping(); return; }
   const b = at.closest('button'); if (!b) return; const d = b.dataset;
   switch (b.id) {
-    case 'start': begin(); return say(t(app.store.data.got.size ? 'say.welcome' : matchMedia('(pointer:coarse)').matches ? 'say.startTouch' : 'say.startMouse'));
+    case 'start': begin(); return say(t(document.body.classList.contains('flat') ? 'say.no3d' : app.store.data.got.size ? 'say.welcome' : matchMedia('(pointer:coarse)').matches ? 'say.startTouch' : 'say.startMouse'));
     case 'direct': begin(); return void examine('computer');
     case 'tools': return void examine('settings');
     case 'folder': return void examine('folder');
@@ -64,7 +67,7 @@ document.addEventListener('click', e => {
 addEventListener('keydown', e => { if (e.key === 'Tab') document.body.classList.add('keys'); }, true);
 addEventListener('pointerdown', () => document.body.classList.remove('keys'), true);
 addEventListener('keydown', e => {
-  if (computerOpen()) return;
+  if (computerOpen()) { if (e.key === 'Escape') escapeComputer(); return; }
   if (paperOpen()) {
     if (e.key === 'Escape') closePaper(); else if (e.key === 'ArrowRight') turnPage(1); else if (e.key === 'ArrowLeft') turnPage(-1);
     else if (isTyping() && !['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) { e.preventDefault(); finishTyping(); }
