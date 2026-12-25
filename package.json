@@ -1,0 +1,39 @@
+{
+  "name": "atul-pal-office",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/abril-fatface": "^6.0.0",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/libre-franklin": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
+    "@fontsource/tiro-devanagari-hindi": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
+    "i18next": "^27.2.17",
+    "three": "^0.159.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.159.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,16 @@
+/* Each file covers only its own script, so Hindi letters are fetched only when a page shows some. */
+@import '@fontsource/abril-fatface/latin-400.css';
+@import '@fontsource/libre-franklin/latin-400.css';
+@import '@fontsource/libre-franklin/latin-600.css';
+@import '@fontsource/libre-franklin/latin-800.css';
+@import '@fontsource/special-elite/latin-400.css';
+@import '@fontsource/caveat/latin-500.css';
+@import '@fontsource/caveat/latin-700.css';
+@import '@fontsource/vt323/latin-400.css';
+@import '@fontsource/rozha-one/devanagari-400.css';
+@import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
+@import '@fontsource/kalam/devanagari-400.css';
+@import '@fontsource/kalam/devanagari-700.css';
+@import '@fontsource/mukta/devanagari-400.css';
+@import '@fontsource/mukta/devanagari-600.css';
+@import '@fontsource/mukta/devanagari-800.css';

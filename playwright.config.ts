@@ -1,0 +1,16 @@
+import { defineConfig, devices } from '@playwright/test';
+
+// Tests run against the built site inside the real Worker. Run `npm run build` first.
+export default defineConfig({
+  testDir: 'tests/e2e',
+  timeout: 60_000,
+  workers: 2,
+  retries: process.env.CI ? 1 : 0,
+  reporter: [['list']],
+  use: { baseURL: 'http://127.0.0.1:8787', trace: 'retain-on-failure' },
+  projects: [
+    // --use-angle picks real or software graphics; without it headless Chrome may have no WebGL
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 810 }, launchOptions: { args: process.env.CI ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11'] } } }
+  ],
+  webServer: { command: 'npx wrangler dev --port 8787 --ip 127.0.0.1', url: 'http://127.0.0.1:8787', reuseExistingServer: !process.env.CI, timeout: 60_000 }
+});
