@@ -41,3 +41,17 @@ test('a level the visitor chose is never changed by slow frames', () => {
   expect(seen.slice(1, 3)).toEqual(['low', 'high']);
   expect(seen.at(-1)).toBe('low');
 });
+
+const device = { touch: false, saveData: false };
+test('a very slow computer goes straight to low, then to the still picture', () => {
+  for (const ms of [240, 700, 2500]) {
+    const seen: string[] = [], g = createGraphics(device, 2, (_l, name) => seen.push(name), () => seen.push('still'));
+    g.choose('auto'); run({ frame: ms => (g.frame(ms), null) }, ms, 25); expect(seen, `${ms} ms a frame`).toEqual(['high', 'low', 'still']);
+  }
+});
+test('a slow but usable computer keeps its moving room', () => {
+  const seen: string[] = [], g = createGraphics(device, 2, () => {}, () => seen.push('still')); g.choose('auto'); run({ frame: ms => (g.frame(ms), null) }, 90, 60); expect(seen).toEqual([]);
+});
+test('a chosen level is kept even on a very slow computer', () => {
+  const seen: string[] = [], g = createGraphics(device, 2, (_l, name) => seen.push(name), () => seen.push('still')); g.choose('high'); run({ frame: ms => (g.frame(ms), null) }, 900, 60); expect(seen).toEqual(['high']);
+});

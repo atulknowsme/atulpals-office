@@ -49,7 +49,8 @@ body:not(.keys,.flat) nav,nav:not(:focus-within):not(.flat nav){opacity:0;pointe
 
 /* The thing in the visitor's hands. #panel only places it; every skin below is a different object */
 #panel{position:fixed;right:0;top:0;bottom:0;width:min(560px,100%);padding:26px 30px 40px 26px;overflow-y:auto;z-index:5;transform:translateX(105%) rotate(3deg);visibility:hidden;transition:transform .55s cubic-bezier(.2,.85,.25,1),visibility .55s;scrollbar-width:thin;scrollbar-color:#a87a2c transparent;display:flex}
-#panel.on{transform:none;visibility:visible}#panel:focus{outline:0}
+/* Visible at once when opening: a browser will not focus anything that still counts as hidden */
+#panel.on{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.85,.25,1),visibility 0s}#panel:focus{outline:0}
 #prop{position:relative;margin:auto 0;width:100%;filter:drop-shadow(0 22px 26px #000c)}
 #body{position:relative;padding:34px 32px;color:var(--ink)}
 #body h2{font-size:36px;margin:0 46px 12px 0}#body h3{font:400 24px/1.15 var(--show);margin:22px 0 4px}#body p{margin:0 0 12px}#body a:not(.btn){color:#7a1020}

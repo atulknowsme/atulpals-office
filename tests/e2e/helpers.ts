@@ -13,7 +13,9 @@ export async function open(page: Page, key: string) { await page.keyboard.press(
 export async function start(page: Page, path = '/') { await page.goto(path); await page.locator('body.ready').waitFor(); await page.locator('#start').click(); }
 
 type Handle = { whereIs(k: string): [number, number] | null };
-export const roomReady = (page: Page) => page.waitForFunction(() => 'office' in window, null, { timeout: 30_000 });
+/** For tests about the room itself: a chosen level keeps it moving, however slow the computer. */
+export const keepMoving = (page: Page) => page.addInitScript(() => { if (!localStorage.getItem('atul-office-1')) localStorage.setItem('atul-office-1', JSON.stringify({ settings: { graphics: 'low' } })); });
+export const roomReady = (page: Page) => page.waitForFunction(() => 'office' in window, null, { timeout: 90_000 });
 export function watchErrors(page: Page): string[] { const out: string[] = []; page.on('pageerror', e => out.push(String(e))); page.on('console', m => { if (m.type() === 'error') out.push(m.text()); }); return out; }
 
 /** Where an object is on the screen, once the camera has stopped moving. */

@@ -44,7 +44,7 @@ document.addEventListener('click', e => {
   if (at.closest('#sheet')) { if (!at.closest('a')) finishTyping(); return; }
   const b = at.closest('button'); if (!b) return; const d = b.dataset;
   switch (b.id) {
-    case 'start': begin(); return say(t(document.body.classList.contains('flat') ? 'say.no3d' : app.store.data.got.size ? 'say.welcome' : matchMedia('(pointer:coarse)').matches ? 'say.startTouch' : 'say.startMouse'));
+    case 'start': begin(); return say(t(document.body.classList.contains('flat') ? $('#room').dataset.still ? 'say.still' : 'say.no3d' : app.store.data.got.size ? 'say.welcome' : matchMedia('(pointer:coarse)').matches ? 'say.startTouch' : 'say.startMouse'));
     case 'direct': begin(); return void examine('computer');
     case 'tools': return void examine('settings');
     case 'folder': return void examine('folder');

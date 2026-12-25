@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { blockStorage, open, pick, roomReady, solve, start, watchErrors } from './helpers.ts';
+import { blockStorage, keepMoving, open, pick, roomReady, solve, start, watchErrors } from './helpers.ts';
 
 const panel = (page: Page) => page.locator('#panel');
 const putDown = (page: Page) => page.keyboard.press('Escape');
 
 for (const [name, viewport] of [['desktop', { width: 1440, height: 810 }], ['phone', { width: 390, height: 780 }]] as const)
   test(`the whole case, clicking objects only, ${name}`, async ({ page }) => {
-    test.setTimeout(120_000); const errors = watchErrors(page); await page.setViewportSize(viewport);
+    test.slow(); await keepMoving(page); const errors = watchErrors(page); await page.setViewportSize(viewport);
     await start(page); await roomReady(page); await solve(page, pick);
     expect(errors).toEqual([]);
   });
@@ -37,7 +37,7 @@ test('a second wrong try gives a hint: board, computer and safe', async ({ page 
 });
 
 test('a sealed box offers both ways in; a project types itself once', async ({ page }) => {
-  await start(page); await roomReady(page); await pick(page, 'p0');
+  await keepMoving(page); await start(page); await roomReady(page); await pick(page, 'p0');
   await expect(page.getByRole('button', { name: 'Solve it on the board' })).toBeVisible();
   await page.getByRole('button', { name: 'Break the seal' }).click();
   const sheet = page.locator('#sheet'); await expect(sheet).toContainText('The design says one shade of green');

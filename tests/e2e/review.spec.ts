@@ -60,3 +60,8 @@ test('a case solved over days does not show thousands of minutes', async ({ page
   await seed(page, { got: ['phone', 'board', 'books', 'lamp', 'computer', 'cat', 'safe'], pinned: [0, 1, 2], started: 1, finished: 2 * 864e5 }); await start(page); await open(page, 'safe');
   await expect(page.locator('.tally')).toHaveText('7 of 7 pages');
 });
+
+test('an opened panel takes the keyboard focus, so the next key acts on it', async ({ page }) => {
+  await start(page); await open(page, 'board'); await expect(page.locator('#panel')).toHaveClass(/on/); await expect(page.locator('#panel')).toBeFocused();
+  await page.keyboard.press('Tab'); expect(await inside(page, '#panel')).toBe(true);
+});

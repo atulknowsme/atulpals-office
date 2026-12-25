@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { content } from '../../src/content/index.ts';
-import { open, pick, roomReady, solve, start, watchErrors } from './helpers.ts';
+import { keepMoving, open, pick, roomReady, solve, start, watchErrors } from './helpers.ts';
 
 for (const [name, viewport] of [['desktop', { width: 1440, height: 810 }], ['phone', { width: 390, height: 780 }]] as const)
   test(`the whole case in Hindi, ${name}`, async ({ page }) => {
-    test.setTimeout(120_000); const errors = watchErrors(page); await page.setViewportSize(viewport); await start(page, '/hi/'); await roomReady(page); await solve(page, pick, 'hi'); expect(errors).toEqual([]);
+    test.slow(); await keepMoving(page); const errors = watchErrors(page); await page.setViewportSize(viewport); await start(page, '/hi/'); await roomReady(page); await solve(page, pick, 'hi'); expect(errors).toEqual([]);
   });
 
 const c = content.en;
@@ -19,7 +19,7 @@ const cutOff = (page: Page, root: string) => page.evaluate(root => [...document.
 }).map(e => `${e.tagName} ${e.textContent!.slice(0, 40)}`), root);
 
 test('every object speaks Hindi and fits a phone', async ({ page }) => {
-  test.setTimeout(120_000); await page.setViewportSize({ width: 390, height: 780 }); await page.emulateMedia({ reducedMotion: 'reduce' });
+  test.slow(); await page.setViewportSize({ width: 390, height: 780 }); await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('atul-office-1', JSON.stringify({ got: ['phone', 'board', 'books', 'lamp', 'cat', 'computer'], pinned: [0, 1], open: [0, 1], books: [0, 1, 2], fact: 3, started: 1 })));
   await start(page, '/hi/'); expect(english(await page.locator('body').innerText())).toEqual([]);
   const check = async (what: string, root = '#panel') => { expect(english(await page.locator(root).innerText()), what).toEqual([]); expect(await cutOff(page, root), what).toEqual([]); };

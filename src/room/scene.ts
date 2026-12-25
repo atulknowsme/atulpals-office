@@ -43,6 +43,8 @@ export async function buildRoom(canvas: HTMLCanvasElement, o: Options): Promise<
     weather.setLevel(l.rain, l.dust);
   }
   setLevel(o.level);
+  // Prepares every material in the background. Without this the first picture freezes the page for seconds.
+  camera.animate(1); await Promise.race([R.compileAsync(S, camera.cam), new Promise(r => setTimeout(r, 10_000))]); last = performance.now();
 
   canvas.addEventListener('webglcontextlost', () => { R.setAnimationLoop(null); o.onLost(); });
   R.setAnimationLoop(now => {

@@ -3,7 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
 // Tests run against the built site inside the real Worker. Run `npm run build` first.
 export default defineConfig({
   testDir: 'tests/e2e',
-  timeout: 60_000,
+  // Machines without a graphics card draw the room at about one picture a second
+  timeout: process.env.CI ? 240_000 : 60_000,
+  expect: { timeout: process.env.CI ? 25_000 : 10_000 },
   fullyParallel: true,
   workers: process.env.CI ? 2 : 3,
   retries: process.env.CI ? 1 : 0,

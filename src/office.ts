@@ -17,6 +17,8 @@ import { CLUES, type Clue } from './state.ts';
 import { sealedView, SKIN, VIEWS } from './views.ts';
 
 let room: Room | null = null, level: Level;
+/** The room, once Auto has stopped it because this computer cannot move it */
+let stopped: Room | null = null;
 const aim = (k: SpotName | null) => room?.aim(k);
 const light = (on: boolean) => room?.ultraviolet(on);
 /** Waits for a camera move, or not at all when there is none to see. */
@@ -26,17 +28,24 @@ const walk = (ms: number) => wait(calm() || !room ? 0 : ms);
 const net = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
 const graphics = createGraphics(
   { memory: net.deviceMemory, cores: net.hardwareConcurrency, touch: matchMedia('(pointer:coarse)').matches, saveData: !!net.connection?.saveData },
-  devicePixelRatio, (l, name) => { level = l; document.documentElement.dataset.level = name; room?.setLevel(l); });
+  devicePixelRatio, (l, name) => { level = l; document.documentElement.dataset.level = name; room?.setLevel(l); }, standStill);
 let chosen = '';
 export function applySettings(): void {
   const { graphics: g } = app.store.data.settings;
   document.body.classList.toggle('calm', calm());
-  if (g !== chosen) graphics.choose(chosen = g); // choosing again would undo what Auto has learned
+  if (g === chosen) return; // choosing again would undo what Auto has learned
+  if (stopped) { room = stopped; stopped = null; delete $('#room').dataset.still; room.pause(computerOpen()); document.body.classList.remove('flat'); } // the visitor wants it moving
+  graphics.choose(chosen = g);
+}
+/** Far too slow to move: keep the last picture, and let the list of objects be the menu. */
+function standStill(): void {
+  if (!room) return; room.aim(null); room.pause(true); stopped = room; room = null; $('#room').dataset.still = 'yes';
+  document.body.classList.add('flat'); say(t('say.still'));
 }
 
 export async function loadRoom(): Promise<void> {
   /** Without 3D, the list of objects becomes the menu. */
-  const flat = () => { room = null; document.body.classList.add('flat'); say(t('say.no3d')); };
+  const flat = () => { room = stopped = null; document.body.classList.add('flat'); say(t('say.no3d')); };
   try {
     const { buildRoom } = await import('./room/scene.ts');
     room = await buildRoom($<HTMLCanvasElement>('#room'), { store: app.store, content: app.c, level, onPick: k => { if (k) void examine(k); else leave(); }, onLost: flat, onFrame: graphics.frame });
