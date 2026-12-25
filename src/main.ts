@@ -1,11 +1,12 @@
 /* Starts the office and turns clicks and keys into moves. */
 import './fonts.css';
+import './textures.css';
 import './style.css';
 import { app } from './app.ts';
 import { drawStrings, pickProblem, pressKey, pullBook, tieTo } from './clues.ts';
 import { content } from './content/index.ts';
 import { bindComputer, computerOpen } from './desktop.ts';
-import { $, paintTextures } from './dom.ts';
+import { $ } from './dom.ts';
 import { dayNumber } from './games/sweeper-rules.ts';
 import { langFromPath, setLang, t } from './i18n.ts';
 import { copyLetter, loadDraft, whenLetterEnds } from './letter.ts';
@@ -16,7 +17,7 @@ import { applySound, sfx } from './sound.ts';
 
 app.lang = langFromPath(location.pathname); app.c = content[app.lang];
 await setLang(app.lang);
-paintTextures(); loadDraft(); applySettings(); nav(); welcomeBack(); bindComputer();
+loadDraft(); applySettings(); nav(); welcomeBack(); bindComputer();
 whenLetterEnds(r => { if (r.kind === 'sent') { sfx('paper'); setTimeout(sfx, 450, 'pin'); } });
 
 function welcomeBack(): void {

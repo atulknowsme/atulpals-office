@@ -11,8 +11,8 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run check
-      - run: npm test -- --passWithNoTests
-      - run: npm run build
+      - run: npm test
       - run: npx playwright install --with-deps chromium
+      - run: npm run build
       - run: npm run e2e
         env: { WRANGLER_SEND_METRICS: 'false' }

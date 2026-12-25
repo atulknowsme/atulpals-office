@@ -1,6 +1,6 @@
 /* The old computer: start-up, login, and a small desktop with windows. */
 import { app, calm } from './app.ts';
-import { $, $$, wait } from './dom.ts';
+import { $, $$, escaped, wait } from './dom.ts';
 import { cableRun } from './games/snake.ts';
 import { bugSweeper } from './games/sweeper.ts';
 import { lines, t } from './i18n.ts';
@@ -18,7 +18,7 @@ const data = () => app.store.data;
 const svg = (p: string) => `<svg viewBox="0 0 46 46" aria-hidden="true">${p}</svg>`;
 const WALLS = [['#0b7a75', 'teal'], ['#5b2a4a', 'plum'], ['#2f5d2f', 'moss'], ['#8a4b12', 'rust']] as const;
 const APPS: Record<string, Program> = {
-  how: { name: () => t('pc.how'), width: 460, icon: svg('<path d="M8 3h22l8 8v32H8z" fill="#fff" stroke="#222" stroke-width="2"/><path d="M14 17h18M14 23h18M14 29h12" stroke="#7a1631" stroke-width="2.5"/>'), html: () => `<div class="txt">${app.c.how.map(([a, b]) => `<b>${a}</b>${b}`).join('')}</div>` },
+  how: { name: () => t('pc.how'), width: 460, icon: svg('<path d="M8 3h22l8 8v32H8z" fill="#fff" stroke="#222" stroke-width="2"/><path d="M14 17h18M14 23h18M14 29h12" stroke="#7a1631" stroke-width="2.5"/>'), html: () => `<div class="txt">${escaped(app.c).how.map(([a, b]) => `<b>${a}</b>${b}`).join('')}</div>` },
   file: { name: () => t('pc.file'), width: 460, icon: svg('<path d="M3 11h15l4 5h21v24H3z" fill="#e2c078" stroke="#222" stroke-width="2"/><path d="M3 20h40" stroke="#222" stroke-width="2"/>'), html: () => `<p style="margin-top:0">${t('file.found', { n: data().got.size })}</p>${caseFile()}` },
   sweep: { name: () => t('pc.sweep'), width: 410, icon: svg('<path d="M3 3h40v40H3z" fill="#cbc8be" stroke="#222" stroke-width="2"/><ellipse cx="23" cy="25" rx="8" ry="11" fill="#c8102e"/><circle cx="23" cy="12" r="5" fill="#111"/><path d="M15 19l-8-4M15 26H6M15 32l-7 5M31 19l8-4M31 26h9M31 32l7 5M23 15v21" stroke="#111" stroke-width="2.5"/>'), run: bugSweeper },
   snake: { name: () => t('pc.snake'), width: 410, icon: svg('<path d="M3 3h40v40H3z" fill="#10231d" stroke="#222" stroke-width="2"/><path d="M9 36h20V24H14V12h16" fill="none" stroke="#e5394f" stroke-width="6" stroke-linejoin="round"/><path d="M29 7h9v10h-9z" fill="#f0ede2"/>'), run: cableRun },

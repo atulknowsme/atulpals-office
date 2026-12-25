@@ -53,7 +53,7 @@
   "file": { "title": "The case file", "found": "{{n}} of 7 pages found.", "pick": "Pick a blank page to go to its clue.", "blank": "Blank page" },
   "resume": {
     "summary": "About", "experience": "Experience", "projects": "Projects", "skills": "Skills", "education": "Education", "certificate": "Certificate", "looking": "Looking for", "contact": "Contact",
-    "full": "Open the full page", "pdf": "Download PDF", "office": "Visit the office", "all": "All projects"
+    "pdf": "Download PDF", "office": "Visit the office", "all": "All projects"
   },
   "ending": { "closed": "Case closed", "title": "What's next", "looking": "I'm looking for: {{want}}", "tally": "{{n}} of 7 pages, {{min}} min {{sec}} s", "write": "Write back to me", "resume": "See the résumé", "play": "Play on the computer" },
   "letter": {

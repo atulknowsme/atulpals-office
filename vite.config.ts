@@ -3,23 +3,27 @@ import { dirname, join } from 'node:path';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { builtLangs } from './scripts/check-content.ts';
-import { buildPages, fill } from './scripts/pages.ts';
+import { buildPages, fill, robots, sitemap } from './scripts/pages.ts';
+
+const SITE = (process.env.SITE_URL || 'http://127.0.0.1:8787').replace(/\/$/, ''), LIVE = !!process.env.SITE_URL;
 
 /** One template in, one finished HTML file per page out. */
 function pages(): Plugin {
   let out = '', building = false;
+  const all = () => buildPages(undefined, builtLangs(), SITE);
   return {
     name: 'pages',
     configResolved(c) { out = c.build.outDir; building = c.command === 'build'; },
     async transformIndexHtml(html, ctx) {
       if (building) return html;
-      const path = (ctx.originalUrl ?? '/').replace(/[?#].*/, ''), all = await buildPages();
-      return fill(html, all.find(p => p.path === path) ?? all[0]!);
+      const path = (ctx.originalUrl ?? '/').replace(/[?#].*/, ''), list = await all(), page = list.find(p => p.path === path) ?? list.find(p => p.path === '/404.html')!;
+      return fill(html, page).replace('</head>', page.office ? '</head>' : '<link rel="stylesheet" href="/src/fonts.css"><link rel="stylesheet" href="/src/textures.css"><link rel="stylesheet" href="/src/style.css"></head>');
     },
     async closeBundle() {
       if (!building) return;
-      const template = await readFile(join(out, 'index.html'), 'utf8');
-      for (const p of await buildPages(undefined, builtLangs())) { const file = join(out, p.path, 'index.html'); await mkdir(dirname(file), { recursive: true }); await writeFile(file, fill(template, p)); }
+      const template = await readFile(join(out, 'index.html'), 'utf8'), list = await all();
+      const files = [...list.map(p => [p.path.endsWith('.html') ? p.path : p.path + 'index.html', fill(template, p)]), ['sitemap.xml', sitemap(list, SITE)], ['robots.txt', robots(SITE, LIVE)]] as [string, string][];
+      for (const [path, text] of files) { const file = join(out, path); await mkdir(dirname(file), { recursive: true }); await writeFile(file, text); }
     }
   };
 }
@@ -27,6 +31,6 @@ function pages(): Plugin {
 export default defineConfig({
   plugins: [pages()],
   define: { __LANGS__: JSON.stringify(builtLangs()) },
-  build: { target: 'es2022', assetsInlineLimit: 0 },
+  build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 800 },
   test: { include: ['tests/unit/**/*.test.ts'] }
 });

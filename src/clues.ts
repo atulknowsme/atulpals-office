@@ -1,6 +1,6 @@
 /* The three clues that are solved by hand: the board, the books and the safe. */
 import { app, calm } from './app.ts';
-import { $, $$, note } from './dom.ts';
+import { $, $$, escaped, note } from './dom.ts';
 import { t } from './i18n.ts';
 import { find, openProject } from './office.ts';
 import { show } from './panel.ts';
@@ -20,9 +20,9 @@ export function pickProblem(i: number, b: Element): void {
   b.classList.add('sel'); left = i; $('#msg').innerHTML = '';
 }
 export function tieTo(i: number): void {
-  const { pinned, open } = app.store.data, name = app.c.projects[i]!.name; if (pinned.has(i)) return;
+  const { pinned, open } = app.store.data, { projects } = escaped(app.c), { name } = projects[i]!; if (pinned.has(i)) return;
   if (left === null) return message(t('board.pickLeft'), true);
-  if (left !== i) return message(++tries > 1 ? t('board.wrongHint', { fix: app.c.projects[left]!.fix! }) : t('board.wrong'), true);
+  if (left !== i) return message(++tries > 1 ? t('board.wrongHint', { fix: projects[left]!.fix! }) : t('board.wrong'), true);
   left = null; pinned.add(i); open.add(i); app.store.save(); drawStrings(); message(t('board.right', { name })); sfx('pin'); setTimeout(sfx, 500, 'crack');
   const v = ++app.visit; setTimeout(() => { if (v === app.visit) openProject(i, 'board'); }, calm() ? 300 : 1300);
 }
@@ -38,7 +38,7 @@ export function drawStrings(): void {
 /* ---------- Books: each one hides a digit ---------- */
 export function pullBook(i: number, b: Element): void {
   const { books } = app.store.data, book = app.c.books[i]!;
-  books.add(i); app.store.save(); b.classList.add('out'); b.lastElementChild!.textContent = String(book.digit); $('#bookp').innerHTML = bookPage(book); sfx('book');
+  books.add(i); app.store.save(); b.classList.add('out'); b.lastElementChild!.textContent = String(book.digit); $('#bookp').innerHTML = bookPage(escaped(app.c).books[i]!); sfx('book');
   if (books.size === app.c.books.length) find('books');
 }
 

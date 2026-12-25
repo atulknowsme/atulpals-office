@@ -1,10 +1,9 @@
 /* A project as a typewritten page. It types itself the first time, and is finished after that. */
 import { app, calm } from './app.ts';
-import { photo } from './art.ts';
-import { $, link } from './dom.ts';
-import { t, typed } from './i18n.ts';
+import { $ } from './dom.ts';
+import { typed } from './i18n.ts';
+import { projectSheet } from './sheets.ts';
 import { sfx } from './sound.ts';
-import { here } from './views.ts';
 
 const MS_PER_LETTER = 11, STARTS_AFTER = 650;
 let finish: (() => void) | null = null;
@@ -14,11 +13,9 @@ export const isTyping = (): boolean => finish !== null;
 export const finishTyping = (): void => finish?.();
 export function hidePaper(): void { finish?.(); $('#paper').classList.remove('on'); }
 
-const part = (key: string, text: string) => `<h3>${t('paper.' + key)}</h3><p>${text}</p>`;
-
 export function showPaper(i: number): void {
   const p = app.c.projects[i]!, sheet = $('#sheet'), paper = $('#paper'), { read } = app.store.data, first = !read.has(i); finish?.();
-  sheet.innerHTML = `<p class="no-">${t('paper.no', { n: i + 1 })}</p><h2>${p.name}</h2><p>${p.year}. ${p.role}.</p><div class="photos">${p.pics.map(photo).join('')}</div>${part('problem', p.problem)}${part('built', p.built)}${part('result', p.result)}${part('tools', p.tools)}${p.link ? part('link', link(p.link)) : ''}<p><a href="${here(`projects/${p.slug}/`)}">${t('paper.page')}</a></p>`;
+  sheet.innerHTML = projectSheet(p, i, false);
   sheet.style.animation = 'none'; void sheet.offsetWidth; sheet.style.animation = ''; // plays the arrival again
   paper.classList.add('on'); $('#say').classList.remove('on'); paper.scrollTop = 0; paper.focus({ preventScroll: true });
   read.add(i); app.store.save();

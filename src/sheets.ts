@@ -1,0 +1,26 @@
+/* Typewritten sheets: the project files and the résumé. Used by the office and at build time, so no document here. */
+import type { Content, Project, Row } from './content/index.ts';
+import { photo } from './art.ts';
+import { esc, link } from './dom.ts';
+import { here, t } from './i18n.ts';
+
+const part = (key: string, html: string) => `<h3>${t('paper.' + key)}</h3><p>${html}</p>`;
+/** `own` is true on the project's own page, where it needs a main heading and no link to itself. */
+export function projectSheet(p: Project, i: number, own: boolean): string {
+  const h = own ? 'h1' : 'h2';
+  return `<p class="no-">${t('paper.no', { n: i + 1 })}</p><${h}>${esc(p.name)}</${h}><p>${esc(`${p.year}. ${p.role}.`)}</p><div class="photos">${p.pics.map(photo).join('')}</div>${part('problem', esc(p.problem))}${part('built', esc(p.built))}${part('result', esc(p.result))}${part('tools', esc(p.tools))}${p.link ? part('link', link(p.link)) : ''}${own ? '' : `<p><a href="${here(`projects/${p.slug}/`)}">${t('paper.page')}</a></p>`}`;
+}
+
+export const PDF = 'atul-pal-resume.pdf';
+export function resumeSheet(c: Content): string {
+  const rows = (r: readonly Row[]) => `<ul class="facts">${r.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>`, head = (k: string) => `<h2>${t('resume.' + k)}</h2>`;
+  return `<h1>${esc(c.name)}</h1><p class="role">${esc(`${c.role}, ${c.place}`)}</p><p>${esc(c.intro)}</p>
+<p class="contact"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.social.filter(s => s.url).map(s => ` <a href="${esc(s.url)}" rel="me noopener">${esc(s.name)}</a>`).join('')}</p>
+<div class="row"><a class="btn" href="${here(PDF)}" download>${t('resume.pdf')}</a><a class="btn tape" href="${here('')}">${t('resume.office')}</a></div>
+${head('experience')}${rows(c.jobs)}
+${head('projects')}<ul class="facts">${c.projects.map(p => `<li><b><a href="${here(`projects/${p.slug}/`)}">${esc(p.name)}</a>, ${esc(p.year)}</b>${esc(p.built)} <em>${esc(p.tools)}</em></li>`).join('')}</ul>
+${head('skills')}${rows(c.books.map(b => [b.title, b.skills]))}
+${head('education')}${rows(c.education)}
+${head('certificate')}${rows(c.certificates)}
+${head('looking')}<p>${esc(c.next.want)}</p>`;
+}

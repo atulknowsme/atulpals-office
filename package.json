@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-content.ts && vite build",
+    "build": "node scripts/check-content.ts && vite build && node scripts/make-pdf.ts",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "build:live": "node scripts/check-content.ts --live && vite build"
+    "build:live": "node scripts/check-content.ts --live && vite build && node scripts/make-pdf.ts",
+    "previews": "node scripts/make-previews.ts"
   },
   "dependencies": {
     "@fontsource/abril-fatface": "^6.0.0",
