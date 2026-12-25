@@ -20,6 +20,7 @@
   "title": { "phone": "Who is this?", "board": "The projects", "books": "The skills", "lamp": "The career path", "computer": "How I work", "cat": "The person", "safe": "What's next" },
   "try": { "phone": "Try the phone", "board": "Try the evidence board", "books": "Try the books", "lamp": "Try the lamp", "computer": "Try the old computer", "cat": "Try the cat", "safe": "Try the safe" },
   "aria": { "room": "A detective's office at night. Press Tab for a list of everything you can examine.", "nav": "Things to examine", "close": "Put it down", "paper": "Project file", "pc": "The old computer" },
+  "draw": { "statement": "Statement", "who": "Who is Atul?", "receipts": "Receipts", "slow": "Slow", "manual": "Manual", "broken": "Broken", "fixed": "Fixed?", "dear": "Dear {{name}},", "user": "User: {{name}}", "password": "Password: _" },
   "phone": {
     "title": "One new message", "tape": "Messages",
     "first": "“You've reached the office of <b>{{name}}</b>, {{role}}. {{intro}} Leave a message.”", "then": "Then a second voice, in a hurry:",
