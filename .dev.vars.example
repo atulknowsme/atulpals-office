@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local work. These are Cloudflare's published test keys and a made-up mail key: no real mail is sent.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+RESEND_KEY=made-up-key
+MAIL_TO=nobody@example.com
