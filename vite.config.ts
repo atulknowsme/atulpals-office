@@ -26,6 +26,7 @@ function pages(): Plugin {
 
 export default defineConfig({
   plugins: [pages()],
+  define: { __LANGS__: JSON.stringify(builtLangs()) },
   build: { target: 'es2022', assetsInlineLimit: 0 },
   test: { include: ['tests/unit/**/*.test.ts'] }
 });

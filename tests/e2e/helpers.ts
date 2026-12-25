@@ -6,4 +6,4 @@ export const blockStorage = (page: Page) => page.addInitScript(() => Object.defi
 
 /** Opens something through the list that keyboards use. */
 export async function open(page: Page, key: string) { await page.keyboard.press('Tab'); await page.locator(`#go-${key}`).focus(); await page.keyboard.press('Enter'); }
-export async function start(page: Page, path = '/') { await page.goto(path); await page.locator('#start').click(); }
+export async function start(page: Page, path = '/') { await page.goto(path); await page.locator('body.ready').waitFor(); await page.locator('#start').click(); }
