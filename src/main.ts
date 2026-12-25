@@ -8,7 +8,7 @@ import { content } from './content/index.ts';
 import { bindComputer, computerOpen } from './desktop.ts';
 import { $ } from './dom.ts';
 import { dayNumber } from './games/sweeper-rules.ts';
-import { langFromPath, setLang, t } from './i18n.ts';
+import { langFromPath, pathInLang, setLang, t } from './i18n.ts';
 import { copyLetter, loadDraft, whenLetterEnds } from './letter.ts';
 import { applySettings, closePaper, examine, leave, loadRoom, nav, openProject, standUp, turnPage } from './office.ts';
 import { say } from './panel.ts';
@@ -17,7 +17,7 @@ import { applySound, sfx } from './sound.ts';
 
 app.lang = langFromPath(location.pathname); app.c = content[app.lang];
 await setLang(app.lang);
-loadDraft(); applySettings(); nav(); welcomeBack(); bindComputer();
+loadDraft(); applySettings(); nav(); welcomeBack(); offerHindi(); bindComputer();
 whenLetterEnds(r => { if (r.kind === 'sent') { sfx('paper'); setTimeout(sfx, 450, 'pin'); } });
 
 function welcomeBack(): void {
@@ -25,6 +25,14 @@ function welcomeBack(): void {
   $('#start').textContent = closed ? t('intro.look') : t('intro.continue', { n: got.size });
   $('#lead').textContent = t(!closed ? 'intro.back' : sweep.last === dayNumber(new Date()) ? 'intro.closedDone' : 'intro.closedNew');
   $('#direct').hidden = !got.has('computer');
+}
+/** One small note, once, for browsers set to Hindi. Nobody is sent to another page. */
+function offerHindi(): void {
+  const { data } = app.store; if (app.lang !== 'en' || data.offered || !__LANGS__.includes('hi') || !/^hi\b/i.test(navigator.languages[0] ?? navigator.language)) return;
+  data.offered = true; app.store.save();
+  const row = document.createElement('p'); row.id = 'offer';
+  row.innerHTML = `<a class="btn card" lang="hi" href="${pathInLang(location.pathname, 'hi')}">${t('settings.offer')}</a><button class="tape" id="stay">${t('settings.offerClose')}</button>`; $('#intro').append(row);
+  $('#stay').onclick = () => row.remove();
 }
 function begin(): void { applySound(); document.body.classList.add('play'); app.store.data.started ||= Date.now(); app.store.save(); nav(); }
 

@@ -1,4 +1,8 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
+import { content } from '../../src/content/index.ts';
+import type { Lang } from '../../src/i18n.ts';
+import en from '../../src/locales/en.json' with { type: 'json' };
+import hi from '../../src/locales/hi.json' with { type: 'json' };
 
 /** Stands in for Cloudflare's robot check, so tests need no network. */
 export const fakeTurnstile = (page: Page) => page.route('https://challenges.cloudflare.com/**', r => r.fulfill({ contentType: 'text/javascript', body: 'window.turnstile = { render: (el, o) => { setTimeout(() => o.callback("tok"), 20); return "w"; }, reset: () => {}, remove: () => {} };' }));
@@ -36,4 +40,31 @@ export async function pick(page: Page, k: string, click = true) {
     await page.mouse.move(mid, height * .93); await page.mouse.down(); await page.mouse.move(mid + by, height * .93, { steps: 5 }); await page.mouse.up();
   }
   throw new Error('could not reach ' + k);
+}
+
+type Reach = (page: Page, k: string) => Promise<void>;
+const panel = (page: Page) => page.locator('#panel');
+const putDown = (page: Page) => page.keyboard.press('Escape');
+const count = (page: Page) => page.locator('#count');
+
+const settle = (page: Page) => expect(page.locator('#panel')).not.toHaveClass(/on/);
+
+/** Plays the whole case. `reach` is how this visitor gets to an object. */
+export async function solve(page: Page, go: Reach, lang: Lang = 'en') {
+  const L = { en, hi }[lang], C = content[lang], n = (i: number) => L.header.count.replace('{{n}}', String(i));
+  const reach: Reach = async (page, k) => { await settle(page); await go(page, k); await expect(page.locator(k === 'computer' ? '#pc' : '#panel')).toHaveClass(/on/); };
+  await reach(page, 'phone'); await expect(panel(page)).toContainText(L.phone.then); await expect(count(page)).toHaveText(n(1)); await putDown(page);
+  for (const i of [0, 1, 2]) {
+    await reach(page, 'board'); await page.locator(`#l${i}`).press('Enter'); await page.locator(`#r${i}`).press('Enter');
+    await expect(page.locator('#paper')).toHaveClass(/on/); await putDown(page);
+    await expect(panel(page)).toHaveClass(/on/); await expect(panel(page)).toContainText(L.board.title); if (i === 2) await expect(count(page)).toHaveText(n(2)); await putDown(page);
+  }
+  await reach(page, 'books'); for (const i of [0, 1, 2]) await page.locator(`#b${i}`).press('Enter'); await expect(count(page)).toHaveText(n(3)); await putDown(page);
+  await reach(page, 'lamp'); await expect(panel(page)).toContainText('■ ▲ ●'); await expect(count(page)).toHaveText(n(4)); await putDown(page);
+  await reach(page, 'cat'); await expect(panel(page)).toContainText('PIXEL'); await expect(count(page)).toHaveText(n(5)); await putDown(page);
+  await reach(page, 'computer'); await page.locator('#pw').fill(lang === 'hi' ? 'पिक्सेल' : 'pixel'); await page.locator('#pw').press('Enter');
+  await expect(page.locator('#w-how')).toContainText(C.how[0]![0]); await expect(count(page)).toHaveText(n(6));
+  await putDown(page); await putDown(page); await expect(page.locator('#pc')).not.toHaveClass(/on/);
+  await reach(page, 'safe'); for (const d of '274') await page.keyboard.press(d);
+  await expect(page.getByRole('heading', { name: L.ending.title })).toBeVisible(); await expect(count(page)).toHaveText(n(7));
 }

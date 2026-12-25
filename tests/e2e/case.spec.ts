@@ -1,31 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
-import { blockStorage, open, pick, roomReady, start, watchErrors } from './helpers.ts';
+import { blockStorage, open, pick, roomReady, solve, start, watchErrors } from './helpers.ts';
 
-type Reach = (page: Page, k: string) => Promise<void>;
 const panel = (page: Page) => page.locator('#panel');
 const putDown = (page: Page) => page.keyboard.press('Escape');
-const count = (page: Page) => page.locator('#count');
-
-const settle = (page: Page) => expect(page.locator('#panel')).not.toHaveClass(/on/);
-
-/** Plays the whole case. `reach` is how this visitor gets to an object. */
-async function solve(page: Page, go: Reach) {
-  const reach: Reach = async (page, k) => { await settle(page); await go(page, k); await expect(page.locator(k === 'computer' ? '#pc' : '#panel')).toHaveClass(/on/); };
-  await reach(page, 'phone'); await expect(panel(page)).toContainText("I changed the safe again"); await expect(count(page)).toHaveText('1 of 7'); await putDown(page);
-  for (const i of [0, 1, 2]) {
-    await reach(page, 'board'); await page.locator(`#l${i}`).press('Enter'); await page.locator(`#r${i}`).press('Enter');
-    await expect(page.locator('#paper')).toHaveClass(/on/); await putDown(page);
-    await expect(panel(page)).toHaveClass(/on/); await expect(panel(page)).toContainText('Three problems'); if (i === 2) await expect(count(page)).toHaveText('2 of 7'); await putDown(page);
-  }
-  await reach(page, 'books'); for (const i of [0, 1, 2]) await page.locator(`#b${i}`).press('Enter'); await expect(count(page)).toHaveText('3 of 7'); await putDown(page);
-  await reach(page, 'lamp'); await expect(panel(page)).toContainText('■ ▲ ●'); await expect(count(page)).toHaveText('4 of 7'); await putDown(page);
-  await reach(page, 'cat'); await expect(panel(page)).toContainText('PIXEL'); await expect(count(page)).toHaveText('5 of 7'); await putDown(page);
-  await reach(page, 'computer'); await page.locator('#pw').fill('pixel'); await page.locator('#pw').press('Enter');
-  await expect(page.locator('#w-how')).toContainText("Measure, don't eyeball"); await expect(count(page)).toHaveText('6 of 7');
-  await putDown(page); await putDown(page); await expect(page.locator('#pc')).not.toHaveClass(/on/);
-  await reach(page, 'safe'); for (const d of '274') await page.keyboard.press(d);
-  await expect(page.getByRole('heading', { name: "What's next" })).toBeVisible(); await expect(count(page)).toHaveText('7 of 7');
-}
 
 for (const [name, viewport] of [['desktop', { width: 1440, height: 810 }], ['phone', { width: 390, height: 780 }]] as const)
   test(`the whole case, clicking objects only, ${name}`, async ({ page }) => {

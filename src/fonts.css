@@ -1,4 +1,4 @@
-/* Each file covers only its own script, so Hindi letters are fetched only when a page shows some. */
+/* Latin letters come from these. */
 @import '@fontsource/abril-fatface/latin-400.css';
 @import '@fontsource/libre-franklin/latin-400.css';
 @import '@fontsource/libre-franklin/latin-600.css';
@@ -7,10 +7,12 @@
 @import '@fontsource/caveat/latin-500.css';
 @import '@fontsource/caveat/latin-700.css';
 @import '@fontsource/vt323/latin-400.css';
-@import '@fontsource/rozha-one/devanagari-400.css';
-@import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
-@import '@fontsource/kalam/devanagari-400.css';
-@import '@fontsource/kalam/devanagari-700.css';
-@import '@fontsource/mukta/devanagari-400.css';
-@import '@fontsource/mukta/devanagari-600.css';
-@import '@fontsource/mukta/devanagari-800.css';
+
+/* The Hindi files say which letters they hold, so a browser fetches them only when a page shows some. */
+@font-face{font-family:'Rozha One';font-weight:400;font-display:swap;src:url('../node_modules/@fontsource/rozha-one/files/rozha-one-devanagari-400-normal.woff2') format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Tiro Devanagari Hindi';font-weight:400;font-display:swap;src:url('../node_modules/@fontsource/tiro-devanagari-hindi/files/tiro-devanagari-hindi-devanagari-400-normal.woff2') format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Kalam';font-weight:400;font-display:swap;src:url('../node_modules/@fontsource/kalam/files/kalam-devanagari-400-normal.woff2') format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Kalam';font-weight:700;font-display:swap;src:url('../node_modules/@fontsource/kalam/files/kalam-devanagari-700-normal.woff2') format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Mukta';font-weight:400;font-display:swap;src:url('../node_modules/@fontsource/mukta/files/mukta-devanagari-400-normal.woff2') format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Mukta';font-weight:600;font-display:swap;src:url('../node_modules/@fontsource/mukta/files/mukta-devanagari-600-normal.woff2') format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Mukta';font-weight:800;font-display:swap;src:url('../node_modules/@fontsource/mukta/files/mukta-devanagari-800-normal.woff2') format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}

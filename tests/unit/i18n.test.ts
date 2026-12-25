@@ -36,3 +36,7 @@ test('text is looked up in the chosen language with its values filled in', async
   await setLang('hi');
   expect(t('header.count', { n: 3 })).toContain('3');
 });
+
+test('every Hindi line is in Hindi', () => {
+  const english = flat(hi).filter(([k, v]) => !/\p{Script=Devanagari}/u.test(v) && !['pc.boot.0', 'letter.yourEmail'].includes(k)); expect(english).toEqual([]);
+});
