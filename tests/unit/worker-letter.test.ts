@@ -41,6 +41,18 @@ test('too many letters from one address are refused', async () => { allowed = fa
 test('a refusal from the mail service is reported', async () => { mail = async () => new Response('no', { status: 422 }); expect((await handleLetter(post(good), env, send)).status).toBe(502); });
 test('a mail service that cannot be reached is reported', async () => { mail = async () => { throw new Error('down for Asha'); }; expect((await handleLetter(post(good), env, send)).status).toBe(502); });
 
+const logged = () => vi.mocked(console.warn).mock.calls.flat().join(' ');
+test('a failure names only the step and its code, never the letter', async () => {
+  mail = async () => Response.json({ name: 'validation_error', message: 'You cannot write to asha@example.com' }, { status: 403 }); await handleLetter(post(good), env, send); expect(logged()).toBe('letter failed: mail 403 validation_error');
+  vi.mocked(console.warn).mockClear(); mail = async () => Response.json({ name: 'Hello Asha' }, { status: 500 }); await handleLetter(post(good), env, send); expect(logged()).toBe('letter failed: mail 500');
+  vi.mocked(console.warn).mockClear(); mail = async () => { throw new DOMException('Asha', 'TimeoutError'); }; await handleLetter(post(good), env, send); expect(logged()).toBe('letter failed: mail TimeoutError');
+  vi.mocked(console.warn).mockClear(); const refuse = (async () => Response.json({ success: false, 'error-codes': ['invalid-input-secret'] })) as unknown as typeof fetch; await handleLetter(post(good), env, refuse); expect(logged()).toBe('letter failed: robot check 200 invalid-input-secret');
+});
+test('a space or line end pasted along with a key does no harm', async () => {
+  await handleLetter(post(good), { ...env, RESEND_KEY: ' key\r\n', TURNSTILE_SECRET: 'sec\n', MAIL_TO: 'me@example.com ' }, send);
+  expect(JSON.parse(calls[0]!.init.body as string).secret).toBe('sec'); expect(new Headers(mails()[0]!.init.headers).get('Authorization')).toBe('Bearer key'); expect(JSON.parse(mails()[0]!.init.body as string).to).toEqual(['me@example.com']);
+});
+
 test('other addresses go to the site files, and unknown api addresses are 404', async () => {
   const ASSETS = { fetch: async () => new Response('page') } as unknown as Env["ASSETS"];
   expect(await (await worker.fetch(new Request(SITE + '/'), { ...env, ASSETS })).text()).toBe('page');
