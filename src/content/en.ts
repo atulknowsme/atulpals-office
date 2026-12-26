@@ -24,7 +24,7 @@ export const en: Content = {
       problem: 'The design named one shade of green. Somebody typed another by hand and walked away. Three sprints later half the buttons were wrong, and nobody had seen a thing.',
       built: 'A detector. It opens the real page in a browser, takes the fingerprints of its styles and checks them against the design values, rule by rule. It works from the command line, or beside an AI agent as an MCP server.',
       result: 'Every scan ends with a score and a report that names each mismatch, so a build can stop the culprit before it ships. The command-line tool is on npm in beta.',
-      short: 'A toolkit that opens a real page in a browser and scores its styles against the design values. Runs from the command line or as an MCP server for AI agents.', tools: 'TypeScript, Node.js, Playwright, MCP, Jest', link: ['atulknowsme.github.io/designlatch', 'https://atulknowsme.github.io/designlatch/'],
+      short: 'An open-source toolkit that catches design mistakes before release. It opens the real page in a browser, scores its styles against the design values and reports every mismatch. On npm as a command-line tool and an MCP server for AI agents.', tools: 'TypeScript, Node.js, Playwright, MCP, Jest', link: ['atulknowsme.github.io/designlatch', 'https://atulknowsme.github.io/designlatch/'],
       pics: [{ img: '/img/designlatch-1.jpg', cap: 'Exhibit A: the project site' }, { img: '/img/designlatch-2.jpg', cap: 'Exhibit B: two tools, one engine' }] },
     { slug: 'bhag-naruto-bhag', name: 'Bhag Naruto Bhag', title: 'The Missing Ninjas', year: '2023', role: 'Personal project', need: 'A dinosaur runs alone in Chrome, and there are no ninjas', fix: 'A running game with characters to choose from',
       problem: 'When the internet goes down, a dinosaur runs through Chrome. Every witness agrees on one thing: there was not a ninja in sight.',
@@ -36,13 +36,13 @@ export const en: Content = {
       problem: 'The victims were all portfolios. Each was opened, skimmed for a few seconds and never seen again.',
       built: 'The room you are standing in, with its rain, its cat, its old computer, and a safe that changes its code for every new case.',
       result: 'You are still here. The defence rests.',
-      short: 'An interactive 3D detective\'s office that tells a portfolio as a case to solve, in English and Hindi.', tools: 'Three.js, TypeScript, HTML, CSS', link: null,
+      short: 'An interactive 3D detective\'s office that tells a portfolio as a case to solve, in English and Hindi, checked by more than 240 automated tests.', tools: 'Three.js, TypeScript, HTML, CSS', link: null,
       pics: [{ img: '/img/office.jpg', cap: 'Exhibit A: you are here' }] }
   ],
 
   // The shape is part of the safe puzzle. The number in each book is new for every case.
   books: [
-    { title: 'Languages', shape: '▲', colour: '#1f5fbf', skills: 'JavaScript, TypeScript, SQL, HTML, CSS', used: 'The suspect switches between them mid-sentence.' },
+    { title: 'Languages', shape: '▲', colour: '#1f5fbf', skills: 'JavaScript, TypeScript, Python, Go, SQL, HTML, CSS', used: 'The suspect switches between them mid-sentence.' },
     { title: 'Skills', shape: '●', colour: '#c4202f', skills: 'React, Vue 2 and 3, Redux, Pinia, Vuex, Node.js, Express, REST APIs, Playwright, Jest, GitHub Actions, AWS, NGINX, MCP, Tailwind CSS, Material UI, shadcn/ui, Bootstrap', used: 'Fingerprints were found on every one of them.' },
     { title: 'Experience', shape: '■', colour: '#a87400', skills: 'Trading dashboards, order management systems, ETF apps, real-time tables, interactive charts', used: 'More than three years inside FinTech, at Credence Analytics. Client names are blacked out on purpose.' },
     { title: 'Training', shape: '◆', colour: '#2f6b4f', skills: 'BSc in Computer Science, Google AI Professional Certificate, algorithms on NeetCode', used: 'Still in training, and does not deny it.' }
@@ -57,9 +57,12 @@ export const en: Content = {
   ],
 
   // Résumé view, from LinkedIn
+  pitch: 'Software developer with more than three years in FinTech. I build the screens people use to trade and manage orders, with real-time tables and interactive charts, and I work across the stack from React and Vue to Node.js and SQL. In my own time I publish open-source tools for developers.',
+  glance: [['Experience', 'More than three years building financial software at Credence Analytics'], ['Languages', 'JavaScript, TypeScript, Python, Go and SQL'], ['Open source', 'Two developer tools published on npm: a command-line tool and an MCP server for AI agents']],
+  stack: [['Languages', 'JavaScript, TypeScript, Python, Go, SQL, HTML, CSS'], ['User interfaces', 'React, Vue 2 and 3, Redux, Pinia, Vuex, Tailwind CSS, Material UI, shadcn/ui, Bootstrap'], ['Backend and cloud', 'Node.js, Express, REST APIs, AWS, NGINX'], ['Testing and tools', 'Playwright, Jest, GitHub Actions, MCP']],
   jobs: [
-    ['Assistant Software Developer (A2), Credence Analytics', 'April 2026 to now. Mumbai, hybrid. Interfaces for trading dashboards, order management and ETF apps, with real-time tables and interactive charts.'],
-    ['Assistant Software Consultant (A1), Credence Analytics', 'May 2023 to April 2026. Modular applications across the stack: React and Vue in front, Node.js, Express and SQL behind, joined up with micro-frontends.']
+    ['Assistant Software Developer (A2), Credence Analytics', 'April 2026 to now. Mumbai, hybrid.', ['Build the interfaces of trading dashboards, order management systems and ETF apps.', 'Build real-time tables and interactive charts.']],
+    ['Assistant Software Consultant (A1), Credence Analytics', 'May 2023 to April 2026.', ['Built modular applications across the stack: React and Vue in front, Node.js, Express and SQL behind.', 'Joined separately built parts into one application with micro-frontends.']]
   ],
   education: [['BSc, Computer Science', 'Nagindas Khandwala College, June 2021 to March 2023.']],
   certificates: [['Google AI Professional Certificate', 'Google, August 2026.']],
@@ -81,5 +84,5 @@ export const en: Content = {
 
   next: { note: 'You searched every corner and left nothing unturned. That is how I like to work too. Good work, detective.', want: 'Freelance software contracts, SaaS MVP builds and part-time consulting.' },
 
-  drafts: ['the hire page of 2026-12-26']
+  drafts: ['the hire page and résumé of 2026-12-26']
 };

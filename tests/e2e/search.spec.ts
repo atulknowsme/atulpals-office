@@ -11,7 +11,7 @@ test.describe('with JavaScript off', () => {
   });
   test('the résumé shows every job, project, skill and contact link', async ({ page }) => {
     await page.goto('/resume/'); const sheet = page.locator('#sheet');
-    for (const text of [c.name, c.role, c.email, ...c.jobs.flat(), ...c.projects.flatMap(p => [p.name, p.short]), ...c.books.slice(0, 2).map(b => b.skills), ...c.education.flat(), ...c.certificates.flat(), c.next.want]) await expect(sheet).toContainText(text);
+    for (const text of [c.name, c.role, c.email, c.pitch, ...[...c.glance, ...c.jobs, ...c.stack, ...c.education, ...c.certificates].flatMap(([a, b, points = []]) => [a, b, ...points]), ...c.projects.flatMap(p => [p.name, p.short]), c.next.want]) await expect(sheet).toContainText(text);
     for (const s of c.social.filter(s => s.url)) await expect(sheet.locator(`a[href="${s.url}"]`)).toBeVisible();
   });
   test('pages look like paper, and buttons like brass, without any script', async ({ page }) => {

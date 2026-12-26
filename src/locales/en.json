@@ -95,7 +95,7 @@
   },
   "hire": {
     "link": "Hire me", "title": "Hire a software developer in Mumbai",
-    "lead": "I'm {{name}}, known online as {{handle}}: a software developer and software engineer in {{place}}. {{intro}}",
+    "lead": "I'm {{name}}, known online as {{handle}}: a software developer and software engineer in {{place}}.",
     "open": "What I'm open to", "skills": "What I work with", "proof": "What I have built", "how": "How I work", "start": "Start here", "mail": "Email me", "resume": "Read my résumé", "office": "Visit the office"
   },
   "page": {

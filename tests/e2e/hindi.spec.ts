@@ -9,7 +9,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 810 }], ['pho
 
 const c = content.en;
 /** Names and technologies that stay in Latin letters. */
-const KEEP = [...c.projects.flatMap(p => [p.name, p.tools, p.link?.[0] ?? '']), ...c.books.map(b => b.skills), ...c.certificates.flat(), ...c.social.flatMap(s => [s.name, s.handle]), c.email, 'Credence Analytics', 'Module Federation', 'Redux Toolkit', 'PALTRONIC', 'English', 'AI', 'MCP', 'React', 'Vue', 'NeetCode', 'GitHub', 'Chrome', 'SaaS', 'MVP', 'ETF', 'PIXEL', 'BSc', 'PDF', 'npm', 'SQL', 'Node.js', 'Node', 'Express', 'Google', 'txt', 'Tab'].flatMap(s => [s, ...s.split(', ')]).filter(Boolean).sort((a, b) => b.length - a.length);
+const KEEP = [...c.projects.flatMap(p => [p.name, p.tools, p.link?.[0] ?? '']), ...c.books.map(b => b.skills), ...c.certificates.flatMap(([a, b]) => [a, b]), ...c.social.flatMap(s => [s.name, s.handle]), c.email, 'Credence Analytics', 'Module Federation', 'Redux Toolkit', 'PALTRONIC', 'English', 'AI', 'MCP', 'React', 'Vue', 'NeetCode', 'GitHub', 'Chrome', 'SaaS', 'MVP', 'ETF', 'PIXEL', 'BSc', 'PDF', 'npm', 'SQL', 'Node.js', 'Node', 'Express', 'Google', 'txt', 'Tab'].flatMap(s => [s, ...s.split(', ')]).filter(Boolean).sort((a, b) => b.length - a.length);
 const english = (text: string) => { for (const k of KEEP) text = text.replaceAll(k, ' '); return text.match(/[A-Za-z]{3,}/g) ?? []; };
 
 /** Text that sticks out of its box, or is cut by it. */

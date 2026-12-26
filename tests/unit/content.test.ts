@@ -5,6 +5,7 @@ import { content } from '../../src/content/index.ts';
 const good = { ...content.en, drafts: [] };
 
 test('finished content has no problems', () => expect(contentProblems(good)).toEqual([]));
+test('the skills on the résumé are the ones in the office books', () => { const all = (rows: string[]) => rows.join(', ').split(', ').sort(); expect(all(content.en.stack.map(s => s[1]))).toEqual(all(content.en.books.slice(0, 2).map(b => b.skills))); expect(content.en.stack[0]![1]).toMatch(/Python, Go/); });
 test('a leftover draft is reported', () => expect(contentProblems({ ...good, drafts: ['how'] }).join()).toContain('how'));
 test('fewer than three projects is reported', () => expect(contentProblems({ ...good, projects: good.projects.slice(0, 2) })).toHaveLength(1));
 test('a project with no result is reported', () => expect(contentProblems({ ...good, projects: good.projects.map((p, i) => i ? p : { ...p, result: ' ' }) }).join()).toContain('DesignLatch'));

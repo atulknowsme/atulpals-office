@@ -273,3 +273,4 @@ a,button,summary,label,#room.hit,#sheet{cursor:pointer}
 /* The name of the case, stamped under the name of the project */
 #sheet .case{display:inline-block;margin:4px 0 12px;padding:3px 12px 1px;font-size:1.12em;color:#8d1022;border:2px solid #8d1022;border-radius:3px;transform:rotate(-1.2deg);opacity:.9}
 @media(max-width:640px){.page header .btn:not(.card){padding:10px 22px}}
+.facts li ul{margin:2px 0 0;padding-left:1.1em;list-style:disc}.page .facts li ul li,.facts li ul li{margin:0;padding:0;border:0}
