@@ -41,8 +41,10 @@ test('Tab stays inside the computer and the project page, and Escape always work
   for (let i = 0; i < 9; i++) { await page.keyboard.press('Tab'); expect(await inside(page, '#paper') || await page.evaluate(() => document.activeElement === document.body)).toBe(true); }
 });
 
+/** Waits for the slide itself: on a slow computer it takes longer than its set time. */
+const slidIn = (page: Page) => page.locator('#panel').evaluate(async e => { await Promise.allSettled(e.getAnimations().map(a => a.finished)); });
 test('selecting text by dragging past the edge does not close the letter', async ({ page }) => {
-  await fakeTurnstile(page); await start(page); await open(page, 'letter'); await write(page); await page.waitForTimeout(900); /* the panel slides in */ const t = (await page.locator('#ltext').boundingBox())!;
+  await fakeTurnstile(page); await start(page); await open(page, 'letter'); await write(page); await slidIn(page); const t = (await page.locator('#ltext').boundingBox())!;
   const edge = await page.evaluate(() => { for (let x = 0; x < innerWidth; x += 4) for (let y = 0; y < innerHeight; y += 20) if (document.elementFromPoint(x, y)?.id === 'panel') return [x, y] as const; return null; }); expect(edge).not.toBeNull();
   await page.mouse.move(t.x + 60, t.y + 20); await page.mouse.down(); await page.mouse.move(edge![0], edge![1], { steps: 4 }); await page.mouse.up(); expect(await page.evaluate(() => document.activeElement?.id)).toBe('ltext'); await page.waitForTimeout(100); await expect(page.locator('#panel')).toHaveClass(/on/);
 });
