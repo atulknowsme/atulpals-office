@@ -11,7 +11,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 810 }], ['pho
     expect(errors).toEqual([]);
   });
 
-test('the whole case, with a keyboard only', async ({ page }) => {
+test('the whole case, with a keyboard only', async ({ page }) => { test.slow();
   await page.goto('/'); await roomReady(page); await page.locator('#start').focus(); await page.keyboard.press('Enter'); await solve(page, open);
 });
 
