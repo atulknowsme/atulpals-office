@@ -62,5 +62,5 @@ export const hi: Content = {
     'ऐसा टूल बनाया जिसका पूरा काम ही हरे रंग का ग़लत शेड पकड़ना है।'
   ] },
   next: { note: 'आपने हर कोना देखा। मेरा काम करने का तरीका भी यही है। रुकने के लिए शुक्रिया।', want: 'फ़्रीलांस फ़्रंटएंड काम, SaaS के MVP बनाना और पार्ट-टाइम सलाह।' },
-  drafts: ['everything: written by Claude, waiting for Atul to read it']
+  drafts: [] // approved by Atul, 2026-12-26
 };

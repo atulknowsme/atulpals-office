@@ -12,7 +12,7 @@ export const en: Content = {
   social: [
     { name: 'GitHub', handle: 'atulknowsme', url: 'https://github.com/atulknowsme', mark: 'github', colour: '#24303a' },
     { name: 'LinkedIn', handle: 'atulknowsme', url: 'https://www.linkedin.com/in/atulknowsme/', mark: 'linkedin', colour: '#1f5f94' },
-    { name: 'Instagram', handle: '', url: '', mark: 'instagram', colour: '#a3315f' },
+    { name: 'Instagram', handle: 'atulknowsme', url: 'https://www.instagram.com/atulknowsme/', mark: 'instagram', colour: '#a3315f' },
     { name: 'Fiverr', handle: 'Hire me', url: 'https://www.fiverr.com/s/Eg32bL7', mark: 'fiverr', colour: '#1f6e4a' }
   ],
 
@@ -92,5 +92,5 @@ export const en: Content = {
 
   next: { note: 'You looked in every corner. That is how I like to work too. Thank you for staying.', want: 'Freelance frontend contracts, SaaS MVP builds and part-time consulting.' },
 
-  drafts: ['role', 'projects: React in Vue label', 'how', 'cat.facts', 'next']
+  drafts: [] // approved by Atul, 2026-12-26
 };

@@ -17,3 +17,7 @@ test('both languages describe the same projects, links and puzzle', () => {
   const facts = (l: 'en' | 'hi') => { const c = content[l]; return { p: c.projects.map(p => [p.slug, p.link?.[1], p.pics.map(x => x.img ?? x.art)]), s: c.social.map(s => s.url), b: c.books.map(b => [b.shape, b.digit]), o: c.order, n: [c.jobs, c.education, c.certificates, c.career, c.how, c.cat.facts].map(x => x.length), e: c.email }; };
   expect(facts('hi')).toEqual(facts('en'));
 });
+test.each(['en', 'hi'] as const)('everything about Atul is approved, and Instagram has its stamp: %s', l => {
+  expect(contentProblems(content[l])).toEqual([]);
+  expect(content[l].social.find(s => s.name === 'Instagram')).toMatchObject({ handle: 'atulknowsme', url: 'https://www.instagram.com/atulknowsme/' });
+});

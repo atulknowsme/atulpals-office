@@ -61,3 +61,11 @@ test('the letter works on the Hindi page', async ({ page }) => {
   await open(page, 'letter'); await page.locator('[data-letter=send]').click();
   await expect(page.locator('#msg')).not.toBeEmpty();
 });
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 780 } });
+  test('every name fits on its stamp', async ({ page }) => {
+    await fakeTurnstile(page); await start(page); await open(page, 'letter'); await expect(page.locator('#panel .stamps li')).toHaveCount(4);
+    const tight = await page.locator('#panel .stamps a').evaluateAll(all => all.flatMap(a => [...a.querySelectorAll('b,span')].filter(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width > a.getBoundingClientRect().width - 20; }).map(e => e.textContent)));
+    expect(tight).toEqual([]);
+  });
+});
