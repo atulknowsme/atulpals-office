@@ -54,6 +54,8 @@ test('a computer far too slow for the room gets a still picture and the list, an
   await page.addInitScript(() => { const real = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => real(t => { const end = performance.now() + 250; while (performance.now() < end); f(t); }); });
   await start(page); await roomReady(page); await expect(page.locator('body')).toHaveClass(/flat/, { timeout: process.env.CI ? 90_000 : 40_000 }); await listShows(page);
   await expect(page.locator('#say')).toContainText('it now stands still');
+  // The magnifying glass is put away, and the ordinary pointer is back
+  await page.mouse.move(700, 400); await page.mouse.move(710, 410); await expect(page.locator('#lens .glass')).toBeHidden(); expect(await page.locator('#room').evaluate(e => getComputedStyle(e).cursor)).not.toBe('none');
   await page.getByRole('navigation').getByRole('button', { name: 'Phone' }).click(); await expect(page.getByRole('heading', { name: 'Someone is on the line' })).toBeVisible(); await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Settings' }).click(); await page.getByText('Low', { exact: true }).click(); await expect(page.locator('body')).not.toHaveClass(/flat/);
 });

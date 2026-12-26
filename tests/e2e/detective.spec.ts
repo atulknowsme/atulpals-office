@@ -28,8 +28,8 @@ test('the wheel and the keys look closer, up to a limit, and objects can still b
 });
 type Glass = HTMLElement & { copy: HTMLElement };
 test('the magnifying glass enlarges text, with the point under the mouse in the middle', async ({ page }) => {
-  await start(page); await open(page, 'board'); await expect(page.locator('#panel')).toHaveClass(/on/); await page.waitForTimeout(800); const h = (await page.locator('#body h2').boundingBox())!;
-  await page.mouse.move(h.x + 40, h.y + 12); await expect(page.locator('#lens .glass')).toBeVisible(); await page.waitForTimeout(200);
+  await keepMoving(page); await start(page); await open(page, 'board'); await expect(page.locator('#panel')).toHaveClass(/on/); // Hovering waits until the panel has stopped sliding in
+  await page.locator('#body h2').hover({ position: { x: 40, y: 12 } }); const h = (await page.locator('#body h2').boundingBox())!; await expect(page.locator('#lens .glass')).toBeVisible(); await page.waitForTimeout(200);
   const seen = await page.evaluate(() => { const l = document.querySelector<Glass>('#lens')!, r = l.copy.querySelector('#body h2')!.getBoundingClientRect(), g = l.querySelector('.glass')!.getBoundingClientRect(); return { text: l.copy.querySelector('#body h2')!.textContent, width: r.width, x: g.x + g.width / 2 - r.x, y: g.y + g.height / 2 - r.y }; });
   expect(seen.text).toBe('Three crimes, three methods'); expect(seen.width / h.width).toBeCloseTo(1.7, 1); expect(seen.x / 1.7).toBeCloseTo(40, 0); expect(seen.y / 1.7).toBeCloseTo(12, 0);
   // What changes on the page changes in the glass, and clicks still reach the real thing
