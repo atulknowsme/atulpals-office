@@ -25,6 +25,8 @@ async function settled(page: Page, k: string): Promise<[number, number]> {
     const at = await page.evaluate(k => (window as unknown as { office: Handle }).office.whereIs(k), k); if (!at) throw new Error('no such object: ' + k);
     if (Math.hypot(at[0] - was[0], at[1] - was[1]) < .6) return at;
     was = at; await page.waitForTimeout(90);
+    // Two readings of the same picture prove nothing: on a slow computer one picture can take a second
+    await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
   }
   return was;
 }

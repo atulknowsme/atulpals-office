@@ -9,7 +9,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: process.env.CI ? 2 : 3,
   retries: process.env.CI ? 1 : 0,
-  reporter: [['list']],
+  // On GitHub, failures are also named on the run's page
+  reporter: process.env.CI ? [['list'], ['github']] : [['list']],
   use: { baseURL: 'http://127.0.0.1:8787', trace: 'retain-on-failure' },
   projects: [
     // --use-angle picks real or software graphics; without it headless Chrome may have no WebGL
