@@ -50,3 +50,7 @@ test('every page links to files that exist', async ({ page, request }) => {
 test('until launch, search engines are told to list nothing', async ({ request }) => {
   for (const path of ['/', '/hi/', '/resume/', '/atul-pal-resume.pdf', '/img/glass.webp']) { const r = await request.get(path); expect(r.status(), path).toBe(200); expect(r.headers()['x-robots-tag'], path).toBe('noindex'); }
 });
+
+test("Google's ownership file answers at its exact address", async ({ request }) => {
+  const r = await request.get('/google694ca988c541f626.html', { maxRedirects: 0 }); expect(r.status()).toBe(200); expect(await r.text()).toBe('google-site-verification: google694ca988c541f626.html');
+});
