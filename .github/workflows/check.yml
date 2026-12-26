@@ -12,13 +12,13 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
-  # These machines have no graphics card, so the tests are shared between three of them
+  # These machines have no graphics card, so the tests are shared between six of them
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix: { part: [1, 2, 3] }
+      matrix: { part: [1, 2, 3, 4, 5, 6] }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -26,5 +26,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npm run e2e -- --shard=${{ matrix.part }}/3
+      - run: npm run e2e -- --shard=${{ matrix.part }}/6
         env: { WRANGLER_SEND_METRICS: 'false' }

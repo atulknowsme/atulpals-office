@@ -7,7 +7,8 @@ export default defineConfig({
   timeout: process.env.CI ? 240_000 : 60_000,
   expect: { timeout: process.env.CI ? 25_000 : 10_000 },
   fullyParallel: true,
-  workers: process.env.CI ? 2 : 3,
+  // One at a time on GitHub: two pages drawing in software starve each other
+  workers: process.env.CI ? 1 : 3,
   retries: process.env.CI ? 1 : 0,
   // On GitHub, failures are also named on the run's page
   reporter: process.env.CI ? [['list'], ['github']] : [['list']],

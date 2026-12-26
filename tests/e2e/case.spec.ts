@@ -47,7 +47,8 @@ test('a sealed box offers both ways in; a project types itself once', async ({ p
   await page.keyboard.press('ArrowRight'); await expect(sheet.locator('h2')).toHaveText('Bhag Naruto Bhag'); // the two sealed ones are skipped
 });
 
-async function logIn(page: Page) { await start(page); await open(page, 'computer'); await page.locator('#pw').fill('PIXEL'); await page.locator('#pw').press('Enter'); await expect(page.locator('#w-how')).toBeVisible(); await putDown(page); }
+/** Waits for the room first: while it settles in, a slow computer can stall for seconds. */
+async function logIn(page: Page) { await start(page); await roomReady(page); await open(page, 'computer'); await page.locator('#pw').fill('PIXEL'); await page.locator('#pw').press('Enter'); await expect(page.locator('#w-how')).toBeVisible(); await putDown(page); }
 
 test('Bug Sweeper is played with the keyboard', async ({ page }) => {
   await logIn(page); await page.locator('#i-sweep').press('Enter'); const cell = page.locator('#sweep button[tabindex="0"]');
@@ -59,7 +60,7 @@ test('Bug Sweeper is played with the keyboard', async ({ page }) => {
 
 test('Cable Run is played with the keyboard, and pauses behind another window', async ({ page }) => {
   await logIn(page); await page.locator('#i-snake').press('Enter'); await page.locator('#snake').click(); await page.keyboard.press('ArrowUp');
-  await expect(page.locator('#cMsg')).toContainText('Collect packets'); await expect(page.locator('#cMsg')).toContainText('Unplugged at', { timeout: 8000 });
+  await expect(page.locator('#cMsg')).toContainText('Collect packets'); await expect(page.locator('#cMsg')).toContainText('Unplugged at');
   await page.locator('#cGo').press('Enter'); await expect(page.locator('#cGo')).toHaveText('Pause'); await page.locator('#i-how').press('Enter'); await expect(page.locator('#cMsg')).toHaveText('Paused.');
 });
 

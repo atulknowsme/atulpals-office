@@ -31,7 +31,7 @@ test('when sending fails, the email app and copying are offered and the draft su
 test('when the robot check cannot load, the backup is offered', async ({ page }) => {
   await page.unrouteAll(); await page.route('https://challenges.cloudflare.com/**', r => r.abort());
   await start(page); await open(page, 'letter'); await fill(page); await send(page).click();
-  await expect(page.getByRole('heading', { name: 'The post is slow today.' })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole('heading', { name: 'The post is slow today.' })).toBeVisible();
 });
 
 test('pressing send twice sends one letter', async ({ page }) => {

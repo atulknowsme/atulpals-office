@@ -52,7 +52,7 @@ test('when 3D stops while playing, the list takes over', async ({ page }) => {
 test('a computer far too slow for the room gets a still picture and the list, and can switch it back on', async ({ page }) => {
   // Every picture takes a quarter of a second
   await page.addInitScript(() => { const real = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => real(t => { const end = performance.now() + 250; while (performance.now() < end); f(t); }); });
-  await start(page); await roomReady(page); await expect(page.locator('body')).toHaveClass(/flat/, { timeout: 40_000 }); await listShows(page);
+  await start(page); await roomReady(page); await expect(page.locator('body')).toHaveClass(/flat/, { timeout: process.env.CI ? 90_000 : 40_000 }); await listShows(page);
   await expect(page.locator('#say')).toContainText('it now stands still');
   await page.getByRole('navigation').getByRole('button', { name: 'Phone' }).click(); await expect(page.getByRole('heading', { name: 'One new message' })).toBeVisible(); await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Settings' }).click(); await page.getByText('Low', { exact: true }).click(); await expect(page.locator('body')).not.toHaveClass(/flat/);
