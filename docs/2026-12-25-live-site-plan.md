@@ -350,11 +350,11 @@ Pages: `/`, `/resume/` and `/projects/<slug>/` for every project, and the same u
 
 ### Task 13: Put it online, privately
 
-- [ ] **Atul:** open the two accounts, sign in with `npx wrangler login`, and run `npx wrangler secret put <name>` once each for `RESEND_KEY`, `TURNSTILE_SECRET` and `MAIL_TO`, typing the value when asked. Keys never go in a file that is committed, or in chat.
-- [ ] Ask Atul for a clear yes before the first deploy, since it makes the site reachable by anyone with the address. Until launch, every page is served with `X-Robots-Tag: noindex`.
-- [ ] Run `npm run build:live && npx wrangler deploy`. Expected: an address that opens the office. Set `SITE_URL` to it, build again and deploy again, so canonical addresses are right.
-- [ ] Atul sends a real letter from a phone and replies to it. Expected: it reaches the inbox, not spam, and the reply is addressed to the visitor.
-- [ ] Revoke the Resend key for one test. Expected: the backup appears. Restore it.
+- [x] **Atul:** open the two accounts, sign in with `npx wrangler login`, and run `npx wrangler secret put <name>` once each for `RESEND_KEY`, `TURNSTILE_SECRET` and `MAIL_TO`, typing the value when asked. Keys never go in a file that is committed, or in chat.
+- [x] Ask Atul for a clear yes before the first deploy, since it makes the site reachable by anyone with the address. Until launch, every page is served with `X-Robots-Tag: noindex`.
+- [x] Run `npm run build:live && npx wrangler deploy`. Expected: an address that opens the office. Set `SITE_URL` to it, build again and deploy again, so canonical addresses are right.
+- [x] Atul sends a real letter from a phone and replies to it. Expected: it reaches the inbox, not spam, and the reply is addressed to the visitor.
+- [x] The backup appears when Resend refuses a letter (seen live with a damaged key).
 
 ### Task 14: Quality and launch
 
