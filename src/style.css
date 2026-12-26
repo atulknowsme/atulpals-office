@@ -184,6 +184,7 @@ body:has(#pc.on) #say{top:auto;bottom:110px}#pc:focus{outline:0}
 #glass::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9999;border-radius:inherit;background:repeating-linear-gradient(#0000 0 2px,#0000001c 2px 3px),radial-gradient(ellipse at 50% 45%,transparent 62%,#0007);box-shadow:inset 0 0 44px #0008}
 .boot{padding:clamp(20px,5vw,56px);font:26px/1.25 VT323,"Mukta",monospace;white-space:pre-wrap}
 #desk{position:absolute;inset:0 0 46px;background:var(--paper,#0b7a75);overflow:hidden}
+#desk:has(.login){bottom:0} /* no taskbar yet */
 #desk .icons{display:grid;grid-template-rows:repeat(auto-fill,104px);grid-auto-flow:column;grid-auto-columns:104px;gap:6px;height:100%;padding:14px;justify-content:start}
 .icon{background:none;color:#fff;font-size:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;text-shadow:1px 1px 0 #000a;border-radius:2px}
 .icon svg{width:46px;height:46px;flex:none}.icon:focus{background:#ffffff2e;outline:1px dashed #fff}
@@ -198,8 +199,10 @@ body:has(#pc.on) #say{top:auto;bottom:110px}#pc:focus{outline:0}
 .txt b{display:block;font-size:24px;font-weight:400;color:#7a1631;margin-top:10px}.txt b:first-child{margin-top:0}
 #task{position:absolute;inset:auto 0 0;height:46px;background:#cbc8be;border-top:2px solid #fff;display:flex;align-items:center;gap:5px;padding:0 14px;color:#111}
 #task #wins{flex:1;display:flex;gap:4px;overflow:hidden}#wins button{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#task button{white-space:nowrap}@media(max-width:380px){#task{padding:0 8px}#task .key{padding:4px 7px;font-size:14px}#clock{display:none}}
 #clock{font-size:15px;font-variant-numeric:tabular-nums}
-.login{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(400px,92%)}
+/* Near the top on small screens, so the phone's keyboard does not cover it */
+.login{inset:0 0 12%;margin:auto;width:min(400px,92%);height:fit-content}@media(max-width:640px),(max-height:480px){.login{bottom:auto;margin:clamp(4px,3vh,24px) auto 0;max-height:calc(100% - 28px)}.login .key{padding:4px 9px}}
 .login input{width:100%;height:46px;font:24px VT323,"Mukta",monospace;padding:4px 10px;margin:8px 0;background:#fff;color:#111;border:2px solid;border-color:#4a4840 #fff #fff #4a4840;border-radius:0}
 #sweep{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;border:3px solid;border-color:#4a4840 #fff #fff #4a4840;width:min(360px,100%);margin:10px auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #sweep button{aspect-ratio:1;min-height:0;padding:0;background:#cbc8be;border:3px solid;border-color:#fff #7b786e #7b786e #fff;border-radius:0;font:800 clamp(15px,4vw,19px)/1 "Libre Franklin","Mukta",sans-serif;color:#111}
@@ -220,7 +223,7 @@ body:has(#pc.on) #say{top:auto;bottom:110px}#pc:focus{outline:0}
  header{padding:10px}header b{font-size:17px;padding:10px 20px}.play header b{display:none}.play header div{width:100%;justify-content:space-between}header :is(button,a){font-size:15px;padding-left:12px;padding-right:12px}
  body:not(.play) header{flex-wrap:wrap}
  #scrim{background:linear-gradient(transparent 25%,#04100df5 72%)}#intro p{font-size:17px}#say{top:70px}
- .win{left:1%!important;width:98%}#sheet{font-size:17px}.photos{width:42%;margin:0 -8px 8px 14px}.icon{font-size:13px}
+ .win:not(.login){left:1%!important;width:98%}#sheet{font-size:17px}.photos{width:42%;margin:0 -8px 8px 14px}.icon{font-size:13px}
  #desk .icons{grid-auto-columns:92px}
 }
 .calm *,.calm *::before{transition:none!important;animation:none!important}

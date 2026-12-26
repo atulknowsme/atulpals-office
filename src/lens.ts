@@ -35,7 +35,7 @@ export function bindLens(): void {
   }
   /** Copying a long page costs a little, so changes are gathered first. */
   const later = () => { stale = true; clearTimeout(timer); timer = window.setTimeout(refresh, 90); };
-  new MutationObserver(seen => { if (seen.some(m => { const n = m.target as Element; return !el.contains(n) && n !== document.documentElement && !(n.id === 'tag' || n.id === 'room' || n.parentElement?.id === 'tag'); })) later(); })
+  new MutationObserver(seen => { if (now && $('#pc').classList.contains('on')) putAway(); if (seen.some(m => { const n = m.target as Element; return !el.contains(n) && n !== document.documentElement && !(n.id === 'tag' || n.id === 'room' || n.parentElement?.id === 'tag'); })) later(); })
     .observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'aria-expanded', 'data-skin'] });
   document.addEventListener('scroll', () => { if (now) scrolls(); }, true); document.addEventListener('input', later); addEventListener('resize', later);
 
