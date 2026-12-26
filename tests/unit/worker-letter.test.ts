@@ -48,6 +48,10 @@ test('a failure names only the step and its code, never the letter', async () =>
   vi.mocked(console.warn).mockClear(); mail = async () => { throw new DOMException('Asha', 'TimeoutError'); }; await handleLetter(post(good), env, send); expect(logged()).toBe('letter failed: mail TimeoutError');
   vi.mocked(console.warn).mockClear(); const refuse = (async () => Response.json({ success: false, 'error-codes': ['invalid-input-secret'] })) as unknown as typeof fetch; await handleLetter(post(good), env, refuse); expect(logged()).toBe('letter failed: robot check 200 invalid-input-secret');
 });
+test('a refused field is named, and so is a setting that is not an address', async () => {
+  mail = async () => Response.json({ name: 'validation_error', message: 'Invalid `reply_to` field. asha@example.com is not right.' }, { status: 400 }); await handleLetter(post(good), env, send); expect(logged()).toBe('letter failed: mail 400 validation_error reply_to');
+  vi.mocked(console.warn).mockClear(); calls = []; expect((await handleLetter(post(good), { ...env, MAIL_TO: 'asha-example.com' }, send)).status).toBe(502); expect(logged()).toBe('letter failed: MAIL_TO is not an email address'); expect(mails()).toHaveLength(0);
+});
 test('a space or line end pasted along with a key does no harm', async () => {
   await handleLetter(post(good), { ...env, RESEND_KEY: ' key\r\n', TURNSTILE_SECRET: 'sec\n', MAIL_TO: 'me@example.com ' }, send);
   expect(JSON.parse(calls[0]!.init.body as string).secret).toBe('sec'); expect(new Headers(mails()[0]!.init.headers).get('Authorization')).toBe('Bearer key'); expect(JSON.parse(mails()[0]!.init.body as string).to).toEqual(['me@example.com']);

@@ -6,7 +6,9 @@ const MAX_BODY = 10_000, ID = /^[0-9a-f-]{36}$/i;
 const answer = (status: number, body: object = {}) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 /** Codes are short words such as `validation_error`. Anything else could hold a visitor's words, so it is dropped. */
-const failed = (step: string, status: number | string, code?: unknown) => console.warn(['letter failed:', step, status, typeof code === 'string' && /^[a-z_-]{1,40}$/.test(code) ? code : ''].join(' ').trim());
+const failed = (step: string, status: number | string, code?: unknown, field = '') => console.warn(['letter failed:', step, status, typeof code === 'string' && /^[a-z_-]{1,40}$/.test(code) ? code : '', field].filter(Boolean).join(' '));
+/** Resend names a wrong field like this: Invalid `to` field. */
+const fieldIn = (message: unknown) => /`(to|from|reply_to|subject|text)`/.exec(String(message))?.[1];
 const nameOf = (e: unknown) => e instanceof Error || e instanceof DOMException ? e.name : 'Error';
 
 export async function handleLetter(req: Request, env: Env, send: typeof fetch = fetch): Promise<Response> {
@@ -33,13 +35,15 @@ export async function handleLetter(req: Request, env: Env, send: typeof fetch = 
     });
     const human = await check.json() as { success: boolean; 'error-codes'?: string[] };
     if (!human.success) { failed(step, check.status, human['error-codes']?.[0]); return answer(403); }
-    step = 'mail';
+    step = 'mail'; const inbox = env.MAIL_TO.trim();
+    if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(inbox)) { failed('MAIL_TO', 'is not an email address'); return answer(502); }
     const mail = await send('https://api.resend.com/emails', {
       method: 'POST', signal: AbortSignal.timeout(4000),
       headers: { Authorization: `Bearer ${env.RESEND_KEY.trim()}`, 'Content-Type': 'application/json', 'Idempotency-Key': body.id },
-      body: JSON.stringify({ from: env.MAIL_FROM, to: [env.MAIL_TO.trim()], reply_to: body.email.trim(), subject: `A letter from ${body.from.trim()}`, text: letterBody(body) })
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [inbox], reply_to: body.email.trim(), subject: `A letter from ${body.from.trim()}`, text: letterBody(body) })
     });
     if (mail.ok) return answer(200, { ok: true });
-    failed(step, mail.status, (await mail.json().catch(() => null) as { name?: unknown } | null)?.name); return answer(502);
+    const why = await mail.json().catch(() => null) as { name?: unknown; message?: unknown } | null;
+    failed(step, mail.status, why?.name, fieldIn(why?.message)); return answer(502);
   } catch (e) { failed(step, nameOf(e)); return answer(502); }
 }
