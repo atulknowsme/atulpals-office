@@ -8,6 +8,7 @@ import { bindLetter, letterView } from './letter.ts';
 import { drawStrings, resetClue } from './clues.ts';
 import { nameOf } from './names.ts';
 import { hidePanel, say, show } from './panel.ts';
+import { listen } from './phone.ts';
 import { hidePaper, paperOpen, showPaper } from './paper.ts';
 import { createGraphics, type Level } from './quality.ts';
 import type { Room, SpotName } from './room/scene.ts';
@@ -43,6 +44,9 @@ function standStill(): void {
   if (!room) return; room.aim(null); room.pause(true); stopped = room; room = null; $('#room').dataset.still = 'yes';
   document.body.classList.add('flat'); say(t('say.still'));
 }
+
+/** Looks closer, or steps back, at the middle of the picture */
+export const zoom = (factor: number): void => room?.zoom(factor);
 
 export async function loadRoom(): Promise<void> {
   /** Without 3D, the list of objects becomes the menu. */
@@ -82,6 +86,7 @@ function pickUp(k: string): void {
   if (k === 'cat') { app.store.data.fact++; app.store.save(); sfx('purr'); }
   show(k, k === 'safe' && app.store.data.got.has('safe') ? 'letter' : SKIN[k]!, VIEWS[k]!());
   if (k === 'board') drawStrings();
+  if (k === 'phone') listen();
   if (k === 'phone' || k === 'cat' || k === 'lamp') find(k);
 }
 

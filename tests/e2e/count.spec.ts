@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { fakeTurnstile, open, solve, start, watchErrors } from './helpers.ts';
+import { fakeTurnstile, open, openFile, solve, start, watchErrors } from './helpers.ts';
 
 type Sent = { event: string; value: number; [k: string]: unknown };
 /** Keeps a copy of every count. They still go to the server. */
@@ -17,7 +17,7 @@ test('playing the case is counted, and nothing about the visitor is sent', async
 });
 test('projects, letters, the résumé and time are counted', async ({ page }) => {
   await listen(page); await fakeTurnstile(page); await page.route('**/api/letter', r => r.fulfill({ json: { ok: true } })); await start(page);
-  await open(page, 'shelf'); await page.locator('#panel [data-p="3"]').click(); await expect(page.locator('#paper')).toHaveClass(/on/); expect(await names(page)).toContain('project 4'); await page.keyboard.press('Escape');
+  await openFile(page, 1); expect(await names(page)).toContain('project 2'); await page.keyboard.press('Escape');
   await expect(page.locator('#paper')).not.toHaveClass(/on/); await open(page, 'letter'); await page.locator('#ltext').fill('Hello'); await page.locator('#lfrom').fill('Asha'); await page.locator('#lemail').fill('asha@example.com'); await page.locator('[data-letter=send]').click();
   await expect(page.getByRole('heading', { name: 'Your letter is on its way.' })).toBeVisible(); expect(await names(page)).toContain('letter-sent 0'); await page.keyboard.press('Escape');
   await page.evaluate(() => document.addEventListener('click', e => { if ((e.target as Element).closest('a')) e.preventDefault(); })); await page.locator('header a[href$="resume/"]').click(); expect(await names(page)).toContain('resume 0');

@@ -264,3 +264,15 @@ Atul: use GitHub for the project.
 ## Left to the builder
 
 File layout, camera paths, the password and hint wording, game tuning, wallpapers, analytics product.
+
+## Change of 2026-12-26: a stronger detective voice
+
+Agreed with Atul before launch. Where this differs from the text above, this wins.
+
+- **Voice.** Everything in the office reads like an investigation: Atul is the suspect, the visitor the detective, the cat the witness. The résumé page and PDF stay plain, for HR and search engines. Atul is a Software Developer, never a "frontend developer".
+- **Projects.** Only DesignLatch, Bhag Naruto Bhag and This Office. Each has a case title, a crime, a method and a verdict. All three are on the board. Work at Credence Analytics is in the Experience book.
+- **Books.** Languages, Skills, Experience and Training, so the safe has four digits.
+- **Safe.** Digits and order are drawn at random for each new case and saved with it. A visitor who leaves midway keeps the code, or their clues would be wrong.
+- **Phone.** No tape and no transcript. The handset plays a recording in the page's language: two invented voices, Atul's and a woman's, made with free models by `scripts/make-call.py`. The words appear only if the recording cannot play.
+- **Pointer.** A 3D brass magnifying glass that enlarges the room and the text under it 1.7 times, and lights up over anything that can be examined. The old computer has its own arrow; text fields keep the normal one. Touch screens have no pointer.
+- **Zoom.** Wheel, pinch, or + and -, up to 2.6 times, toward the pointer. Drag to look around while zoomed. Moving to another object ends it.

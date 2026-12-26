@@ -26,7 +26,9 @@ export function createPointer({ T, S, hot, tex }: Kit, cv: HTMLCanvasElement, ca
     pt = new T.Vector2(),
     bb = new T.Box3(),
     tv = new T.Vector3();
-  let down: { x: number; pan: number; moved: number } | null = null,
+  const fingers = new Map<number, PointerEvent>();
+  let down: { x: number; y: number; pan: number; moved: number; lastX: number; lastY: number } | null = null,
+    spread = 0,
     over: Three.Object3D | null = null,
     tagged: string | null = null;
 
@@ -45,7 +47,7 @@ export function createPointer({ T, S, hot, tex }: Kit, cv: HTMLCanvasElement, ca
         o.material = o.material.clone();
         o.userData.own = true;
       }
-      o.material.emissive.set(on ? '#4a3518' : '#000');
+      o.material.emissive.set(on ? '#1f160a' : '#000');
     });
   function hover(g: Three.Object3D | null) {
     if (g === over) return;
@@ -55,25 +57,60 @@ export function createPointer({ T, S, hot, tex }: Kit, cv: HTMLCanvasElement, ca
     cv.classList.toggle('hit', !!g);
   }
 
+  /** How far apart two fingers are, and the point between them */
+  function pinch() {
+    const [a, b] = [...fingers.values()] as [PointerEvent, PointerEvent];
+    return { apart: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 };
+  }
+  cv.addEventListener(
+    'wheel',
+    e => {
+      if (!playing()) return;
+      e.preventDefault();
+      // Mice send lines or large steps; a pinch on a trackpad sends small ones with ctrlKey
+      const step = e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? 6 : 1);
+      camera.zoom.by(Math.exp(-Math.max(-150, Math.min(150, step)) * 0.0018), e.clientX / innerWidth, e.clientY / innerHeight);
+    },
+    { passive: false }
+  );
+
   cv.addEventListener('pointerleave', () => hover(null));
-  cv.addEventListener('pointercancel', () => {
+  cv.addEventListener('pointercancel', e => {
+    fingers.delete(e.pointerId);
     down = null;
     hover(null);
   });
   cv.addEventListener('pointerdown', e => {
-    down = { x: e.clientX, pan: camera.pan(), moved: 0 };
+    fingers.set(e.pointerId, e);
+    // A second finger starts a pinch, which must not end as a tap
+    if (fingers.size > 1) {
+      down = null;
+      spread = pinch().apart;
+      return;
+    }
+    down = { x: e.clientX, y: e.clientY, pan: camera.pan(), moved: 0, lastX: e.clientX, lastY: e.clientY };
   });
   cv.addEventListener('pointermove', e => {
     camera.lean((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
     if (!playing()) return;
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, e);
+    if (fingers.size > 1) {
+      const { apart, x, y } = pinch();
+      if (spread) camera.zoom.by(apart / spread, x / innerWidth, y / innerHeight);
+      spread = apart;
+      return hover(null);
+    }
     if (down && e.buttons) {
       const d = e.clientX - down.x;
-      down.moved = Math.max(down.moved, Math.abs(d));
-      camera.panTo(down.pan - d * 0.012);
+      down.moved = Math.max(down.moved, Math.hypot(d, e.clientY - down.y));
+      if (!camera.zoom.slide((down.lastX - e.clientX) / innerWidth, (down.lastY - e.clientY) / innerHeight)) camera.panTo(down.pan - d * 0.012);
+      down.lastX = e.clientX;
+      down.lastY = e.clientY;
     }
     hover(hit(e));
   });
   cv.addEventListener('pointerup', e => {
+    fingers.delete(e.pointerId);
     const d = down;
     down = null;
     if (!playing() || !d || d.moved > 8) return;

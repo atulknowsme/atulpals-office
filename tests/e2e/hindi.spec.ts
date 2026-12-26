@@ -9,7 +9,7 @@ for (const [name, viewport] of [['desktop', { width: 1440, height: 810 }], ['pho
 
 const c = content.en;
 /** Names and technologies that stay in Latin letters. */
-const KEEP = [...c.projects.flatMap(p => [p.name, p.tools, p.link?.[0] ?? '']), ...c.books.map(b => b.skills), ...c.certificates.flat(), ...c.social.flatMap(s => [s.name, s.handle]), c.email, 'Credence Analytics', 'Module Federation', 'Redux Toolkit', 'PALTRONIC', 'English', 'AI', 'MCP', 'React', 'Vue', 'NeetCode', 'GitHub', 'Chrome', 'SaaS', 'MVP', 'ETF', 'PIXEL', 'BSc', 'PDF', 'npm', 'SQL', 'Node.js', 'Express', 'Google', 'txt', 'Tab'].flatMap(s => [s, ...s.split(', ')]).filter(Boolean).sort((a, b) => b.length - a.length);
+const KEEP = [...c.projects.flatMap(p => [p.name, p.tools, p.link?.[0] ?? '']), ...c.books.map(b => b.skills), ...c.certificates.flat(), ...c.social.flatMap(s => [s.name, s.handle]), c.email, 'Credence Analytics', 'Module Federation', 'Redux Toolkit', 'PALTRONIC', 'English', 'AI', 'MCP', 'React', 'Vue', 'NeetCode', 'GitHub', 'Chrome', 'SaaS', 'MVP', 'ETF', 'PIXEL', 'BSc', 'PDF', 'npm', 'SQL', 'Node.js', 'Node', 'Express', 'Google', 'txt', 'Tab'].flatMap(s => [s, ...s.split(', ')]).filter(Boolean).sort((a, b) => b.length - a.length);
 const english = (text: string) => { for (const k of KEEP) text = text.replaceAll(k, ' '); return text.match(/[A-Za-z]{3,}/g) ?? []; };
 
 /** Text that sticks out of its box, or is cut by it. */
@@ -20,10 +20,11 @@ const cutOff = (page: Page, root: string) => page.evaluate(root => [...document.
 
 test('every object speaks Hindi and fits a phone', async ({ page }) => {
   test.slow(); await page.setViewportSize({ width: 390, height: 780 }); await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript(() => localStorage.setItem('atul-office-1', JSON.stringify({ got: ['phone', 'board', 'books', 'lamp', 'cat', 'computer'], pinned: [0, 1], open: [0, 1], books: [0, 1, 2], fact: 3, started: 1 })));
+  await page.addInitScript(() => localStorage.setItem('atul-office-1', JSON.stringify({ got: ['phone', 'board', 'books', 'lamp', 'cat', 'computer'], pinned: [0, 1], open: [0, 1], books: [0, 1, 2, 3], fact: 3, started: 1 })));
   await start(page, '/hi/'); expect(english(await page.locator('body').innerText())).toEqual([]);
   const check = async (what: string, root = '#panel') => { expect(english(await page.locator(root).innerText()), what).toEqual([]); expect(await cutOff(page, root), what).toEqual([]); };
-  for (const k of ['phone', 'board', 'books', 'cat', 'safe', 'shelf', 'letter']) { await open(page, k); await expect(page.locator('#panel')).toHaveClass(/on/); await page.waitForTimeout(150); await check(k); await page.keyboard.press('Escape'); }
+  await page.route('**/sound/*', r => r.abort()); // so the words of the call are shown and read too
+  for (const k of ['phone', 'board', 'books', 'cat', 'safe', 'shelf', 'letter']) { await open(page, k); await expect(page.locator('#panel')).toHaveClass(/on/); await page.waitForTimeout(150); if (k === 'phone') { await expect(page.locator('#words')).toBeVisible(); } await check(k); await page.keyboard.press('Escape'); }
   for (const id of ['folder', 'tools']) { await page.locator('#' + id).click(); await expect(page.locator('#panel')).toHaveClass(/on/); for (const s of await page.locator('#panel summary').all()) await s.click(); await check(id); await page.keyboard.press('Escape'); }
   for (let i = 0; i < c.projects.length; i++) { await open(page, 'shelf'); await page.locator(`#panel [data-p="${i}"]`).click(); if (i === 2) { await check('sealed box'); await page.locator('[data-force]').click(); } await expect(page.locator('#paper')).toHaveClass(/on/); await check('project ' + i, '#paper'); await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); }
   await open(page, 'computer'); for (const k of ['how', 'file', 'sweep', 'snake', 'set']) { await page.locator('#i-' + k).press('Enter'); await expect(page.locator('#w-' + k)).toBeVisible(); await check(k, '#w-' + k); await page.keyboard.press('Escape'); } await check('desktop', '#desk');

@@ -12,7 +12,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "build:live": "node scripts/check-content.ts --live && vite build && node scripts/make-pdf.ts",
-    "previews": "node scripts/make-previews.ts"
+    "previews": "node scripts/make-previews.ts",
+    "glass": "node scripts/make-glass.ts"
   },
   "dependencies": {
     "@fontsource/abril-fatface": "^6.0.0",

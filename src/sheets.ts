@@ -8,7 +8,7 @@ const part = (key: string, html: string) => `<h3>${t('paper.' + key)}</h3><p>${h
 /** `own` is true on the project's own page, where it needs a main heading and no link to itself. */
 export function projectSheet(p: Project, i: number, own: boolean): string {
   const h = own ? 'h1' : 'h2';
-  return `<p class="no-">${t('paper.no', { n: i + 1 })}</p><${h}>${esc(p.name)}</${h}><p>${esc(`${p.year}. ${p.role}.`)}</p><div class="photos">${p.pics.map(photo).join('')}</div>${part('problem', esc(p.problem))}${part('built', esc(p.built))}${part('result', esc(p.result))}${part('tools', esc(p.tools))}${p.link ? part('link', link(p.link)) : ''}${own ? '' : `<p><a href="${here(`projects/${p.slug}/`)}">${t('paper.page')}</a></p>`}`;
+  return `<p class="no-">${t('paper.no', { n: i + 1 })}</p><${h}>${esc(p.name)}</${h}><p class="case">${esc(p.title)}</p><p>${esc(`${p.year}. ${p.role}.`)}</p><div class="photos">${p.pics.map(photo).join('')}</div>${part('problem', esc(p.problem))}${part('built', esc(p.built))}${part('result', esc(p.result))}${part('tools', esc(p.tools))}${p.link ? part('link', link(p.link)) : ''}${own ? '' : `<p><a href="${here(`projects/${p.slug}/`)}">${t('paper.page')}</a></p>`}`;
 }
 
 export const PDF = 'atul-pal-resume.pdf';
@@ -18,8 +18,8 @@ export function resumeSheet(c: Content): string {
 <p class="contact"><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.social.filter(s => s.url).map(s => ` <a href="${esc(s.url)}" rel="me noopener">${esc(s.name)}</a>`).join('')}</p>
 <div class="row"><a class="btn" href="${here(PDF)}" download>${t('resume.pdf')}</a><a class="btn tape" href="${here('')}">${t('resume.office')}</a></div>
 ${head('experience')}${rows(c.jobs)}
-${head('projects')}<ul class="facts">${c.projects.map(p => `<li><b><a href="${here(`projects/${p.slug}/`)}">${esc(p.name)}</a>, ${esc(p.year)}</b>${esc(p.built)} <em>${esc(p.tools)}</em></li>`).join('')}</ul>
-${head('skills')}${rows(c.books.map(b => [b.title, b.skills]))}
+${head('projects')}<ul class="facts">${c.projects.map(p => `<li><b><a href="${here(`projects/${p.slug}/`)}">${esc(p.name)}</a>, ${esc(p.year)}</b>${esc(p.short)} <em>${esc(p.tools)}</em></li>`).join('')}</ul>
+${head('skills')}${rows(c.books.slice(0, 2).map(b => [b.title, b.skills]))}
 ${head('education')}${rows(c.education)}
 ${head('certificate')}${rows(c.certificates)}
 ${head('looking')}<p>${esc(c.next.want)}</p>`;

@@ -46,6 +46,9 @@ export async function pick(page: Page, k: string, click = true) {
   throw new Error('could not reach ' + k);
 }
 
+/** Opens a project whose box may still be sealed. */
+export async function openFile(page: Page, i: number) { await open(page, 'shelf'); await page.locator(`#panel [data-p="${i}"]`).click(); const force = page.locator('[data-force]'), paper = page.locator('#paper.on'); await expect(force.or(paper)).toBeVisible(); if (await force.isVisible()) await force.click(); await expect(page.locator('#paper')).toHaveClass(/on/); }
+
 type Reach = (page: Page, k: string) => Promise<void>;
 const panel = (page: Page) => page.locator('#panel');
 const putDown = (page: Page) => page.keyboard.press('Escape');
@@ -57,18 +60,19 @@ const settle = (page: Page) => expect(page.locator('#panel')).not.toHaveClass(/o
 export async function solve(page: Page, go: Reach, lang: Lang = 'en') {
   const L = { en, hi }[lang], C = content[lang], n = (i: number) => L.header.count.replace('{{n}}', String(i));
   const reach: Reach = async (page, k) => { await settle(page); await go(page, k); await expect(page.locator(k === 'computer' ? '#pc' : '#panel')).toHaveClass(/on/); };
-  await reach(page, 'phone'); await expect(panel(page)).toContainText(L.phone.then); await expect(count(page)).toHaveText(n(1)); await putDown(page);
+  await reach(page, 'phone'); await expect(panel(page)).toContainText(L.phone.title); await expect(count(page)).toHaveText(n(1)); await putDown(page);
   for (const i of [0, 1, 2]) {
     await reach(page, 'board'); await page.locator(`#l${i}`).press('Enter'); await page.locator(`#r${i}`).press('Enter');
     await expect(page.locator('#paper')).toHaveClass(/on/); await putDown(page);
     await expect(panel(page)).toHaveClass(/on/); await expect(panel(page)).toContainText(L.board.title); if (i === 2) await expect(count(page)).toHaveText(n(2)); await putDown(page);
   }
-  await reach(page, 'books'); for (const i of [0, 1, 2]) await page.locator(`#b${i}`).press('Enter'); await expect(count(page)).toHaveText(n(3)); await putDown(page);
-  await reach(page, 'lamp'); await expect(panel(page)).toContainText('■ ▲ ●'); await expect(count(page)).toHaveText(n(4)); await putDown(page);
+  await reach(page, 'books'); for (const i of [0, 1, 2, 3]) await page.locator(`#b${i}`).press('Enter'); await expect(count(page)).toHaveText(n(3));
+  const digit = Object.fromEntries(await page.locator('.spines button').evaluateAll(all => all.map(b => [b.firstElementChild!.textContent!, b.lastElementChild!.textContent!]))); await putDown(page);
+  await reach(page, 'lamp'); const code = (await page.locator('.shapes').innerText()).trim().split(/\s+/).map(s => digit[s]).join(''); expect(code).toMatch(/^[1-9]{4}$/); await expect(count(page)).toHaveText(n(4)); await putDown(page);
   await reach(page, 'cat'); await expect(panel(page)).toContainText('PIXEL'); await expect(count(page)).toHaveText(n(5)); await putDown(page);
   await reach(page, 'computer'); await page.locator('#pw').fill(lang === 'hi' ? 'पिक्सेल' : 'pixel'); await page.locator('#pw').press('Enter');
   await expect(page.locator('#w-how')).toContainText(C.how[0]![0]); await expect(count(page)).toHaveText(n(6));
   await putDown(page); await putDown(page); await expect(page.locator('#pc')).not.toHaveClass(/on/);
-  await reach(page, 'safe'); for (const d of '274') await page.keyboard.press(d);
+  await reach(page, 'safe'); for (const d of code) await page.keyboard.press(d);
   await expect(page.getByRole('heading', { name: L.ending.title })).toBeVisible(); await expect(count(page)).toHaveText(n(7));
 }

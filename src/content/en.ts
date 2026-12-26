@@ -16,48 +16,37 @@ export const en: Content = {
     { name: 'Fiverr', handle: 'Hire me', url: 'https://www.fiverr.com/s/Eg32bL7', mark: 'fiverr', colour: '#1f6e4a' }
   ],
 
-  // The first three are on the evidence board. `need` and `fix` are the two cards to match.
+  // Every project is a case on the evidence board. `need` and `fix` are the two cards to match.
+  // `short` is the plain version, for the résumé and search engines.
   // `pics` holds real screenshots (img) or drawings (art).
   projects: [
-    { slug: 'designlatch', name: 'DesignLatch', year: '2026', role: 'Creator, open source', need: 'The live site drifts from the design and nobody notices', fix: 'A tool that scores real pages against their design values',
-      problem: 'The design says one shade of green. Someone types another by hand, and three sprints later half the buttons are wrong. Checking by eye does not catch it.',
-      built: 'A toolkit that opens the real page in a browser, reads its styles, and compares them with the design values, rule by rule. It runs from the command line, or as an MCP server for AI agents.',
-      result: 'Every scan gives a score and a report that names each mismatch, so a build can stop drift before it ships. The command-line tool is on npm in beta.', tools: 'TypeScript, Node.js, Playwright, MCP, Jest', link: ['atulknowsme.github.io/designlatch', 'https://atulknowsme.github.io/designlatch/'],
-      pics: [{ img: '/img/designlatch-1.jpg', cap: 'The project site' }, { img: '/img/designlatch-2.jpg', cap: 'Two tools, one engine' }] },
-    { slug: 'react-in-vue', name: 'React in Vue', year: '2023', role: 'Proof of concept', need: 'A Vue product wants to use React components', fix: 'Module Federation that loads React inside Vue',
-      problem: 'The company built its product from micro-frontends in Vue. Then came the question: could React components live in there too?',
-      built: 'Two apps that run separately. The React one publishes a component, and the Vue one fetches it while running and mounts it like its own.',
-      result: 'A working pair that proved the idea, shared on GitHub with notes on the awkward parts of the setup.', tools: 'React, Vue, Webpack Module Federation', link: ['github.com/atulknowsme/ReactInVue', 'https://github.com/atulknowsme/ReactInVue'],
-      pics: [{ art: 'nest', cap: 'React, sitting inside Vue' }] },
-    { slug: 'trading-screens', name: 'Trading Screens', year: 'Since 2023', role: 'Credence Analytics', need: 'Traders work in heavy, dated screens full of data', fix: 'Lighter, responsive tables and charts',
-      problem: 'Institutional trading tools show a great deal at once: live tables, charts, orders. Many grew heavy over the years.',
-      built: 'Interfaces for FinTech dashboards, order management and ETF apps: real-time tables, interactive charts, and redesigns of older platforms.',
-      result: 'More than three years of this work. Client names and numbers are left out on purpose.', tools: 'React, Vue 2 and 3, Redux, Pinia, Node.js, SQL', link: null,
-      pics: [{ art: 'chart', cap: 'A drawing, not a client screen' }] },
-    { slug: 'bhag-naruto-bhag', name: 'Bhag Naruto Bhag', year: '2023', role: 'Personal project',
-      problem: 'The dinosaur game in Chrome is fun, but it does not have ninjas.',
-      built: 'A running game in the browser, with characters to choose from, a score and a high score to beat.',
-      result: 'You can play it now. On a phone, it asks you to turn the screen sideways.', tools: 'React, JavaScript, CSS', link: ['Play Bhag Naruto Bhag', 'https://atulknowsme.github.io/BhagNarutoBhag/'],
-      pics: [{ img: '/img/naruto.jpg', cap: 'Ready to run' }] },
-    { slug: 'fake-store', name: 'Fake Store', year: '2023', role: 'Practice project',
-      problem: 'Learning state management from tutorials only goes so far.',
-      built: 'A small shop with product pages, search, and a cart you can add to and empty, backed by a stand-in server.',
-      result: 'A hands-on way to learn Redux Toolkit, loading states and routing.', tools: 'React, Redux Toolkit, React Router, Tailwind CSS', link: ['github.com/atulknowsme/fakeStore', 'https://github.com/atulknowsme/fakeStore'],
-      pics: [{ art: 'shop', cap: 'A drawing of the idea' }] },
-    { slug: 'this-office', name: 'This Office', year: '2026', role: 'Personal project',
-      problem: 'Most portfolios are skimmed and forgotten.',
-      built: 'The room you are standing in, with its rain, its cat and its old computer.',
-      result: 'You are still here.', tools: 'Three.js, TypeScript, HTML, CSS', link: null,
-      pics: [{ img: '/img/office.jpg', cap: 'You are here' }] }
+    { slug: 'designlatch', name: 'DesignLatch', title: 'The Wrong Shade of Green', year: '2026', role: 'Creator, open source', need: 'One green in the design, another on the live site', fix: 'A tool that checks real pages against their design values',
+      problem: 'The design named one shade of green. Somebody typed another by hand and walked away. Three sprints later half the buttons were wrong, and nobody had seen a thing.',
+      built: 'A detector. It opens the real page in a browser, takes the fingerprints of its styles and checks them against the design values, rule by rule. It works from the command line, or beside an AI agent as an MCP server.',
+      result: 'Every scan ends with a score and a report that names each mismatch, so a build can stop the culprit before it ships. The command-line tool is on npm in beta.',
+      short: 'A toolkit that opens a real page in a browser and scores its styles against the design values. Runs from the command line or as an MCP server for AI agents.', tools: 'TypeScript, Node.js, Playwright, MCP, Jest', link: ['atulknowsme.github.io/designlatch', 'https://atulknowsme.github.io/designlatch/'],
+      pics: [{ img: '/img/designlatch-1.jpg', cap: 'Exhibit A: the project site' }, { img: '/img/designlatch-2.jpg', cap: 'Exhibit B: two tools, one engine' }] },
+    { slug: 'bhag-naruto-bhag', name: 'Bhag Naruto Bhag', title: 'The Missing Ninjas', year: '2023', role: 'Personal project', need: 'A dinosaur runs alone in Chrome, and there are no ninjas', fix: 'A running game with characters to choose from',
+      problem: 'When the internet goes down, a dinosaur runs through Chrome. Every witness agrees on one thing: there was not a ninja in sight.',
+      built: 'A running game in the browser. Pick a character, keep running, and leave with a higher score than you came with.',
+      result: 'The ninjas have been found. They are still running, at the address below. On a phone, they ask you to turn the screen sideways.',
+      short: 'A running game in the browser, with characters to choose from, a score and a high score to beat.', tools: 'React, JavaScript, CSS', link: ['Play Bhag Naruto Bhag', 'https://atulknowsme.github.io/BhagNarutoBhag/'],
+      pics: [{ img: '/img/naruto.jpg', cap: 'Exhibit A: ready to run' }] },
+    { slug: 'this-office', name: 'This Office', title: 'The Forgotten Portfolio', year: '2026', role: 'Personal project', need: 'Portfolios are opened, skimmed and never seen again', fix: 'A room where the visitor uncovers the story',
+      problem: 'The victims were all portfolios. Each was opened, skimmed for a few seconds and never seen again.',
+      built: 'The room you are standing in, with its rain, its cat, its old computer, and a safe that changes its code for every new case.',
+      result: 'You are still here. The defence rests.',
+      short: 'An interactive 3D detective\'s office that tells a portfolio as a case to solve, in English and Hindi.', tools: 'Three.js, TypeScript, HTML, CSS', link: null,
+      pics: [{ img: '/img/office.jpg', cap: 'Exhibit A: you are here' }] }
   ],
 
-  // shape and digit are the safe puzzle; the wall gives the order of the shapes
+  // The shape is part of the safe puzzle. The number in each book is new for every case.
   books: [
-    { title: 'Frontend', shape: '▲', digit: 7, colour: '#1f5fbf', skills: 'React, Vue 2 and 3, Redux, Pinia, Vuex, Tailwind CSS, Material UI, shadcn/ui, Bootstrap', used: 'Used in dashboards, redesigns and micro-frontends.' },
-    { title: 'Tooling', shape: '●', digit: 4, colour: '#c4202f', skills: 'Node.js, Express, SQL, REST APIs, AWS, TypeScript, Playwright, Jest, GitHub Actions, NGINX, MCP', used: 'Used in DesignLatch, and behind the screens at work.' },
-    { title: 'FinTech', shape: '■', digit: 2, colour: '#a87400', skills: 'Trading dashboards, order management systems, ETF apps, real-time tables, interactive charts', used: 'Used in day-to-day work.' }
+    { title: 'Languages', shape: '▲', colour: '#1f5fbf', skills: 'JavaScript, TypeScript, SQL, HTML, CSS', used: 'The suspect switches between them mid-sentence.' },
+    { title: 'Skills', shape: '●', colour: '#c4202f', skills: 'React, Vue 2 and 3, Redux, Pinia, Vuex, Node.js, Express, REST APIs, Playwright, Jest, GitHub Actions, AWS, NGINX, MCP, Tailwind CSS, Material UI, shadcn/ui, Bootstrap', used: 'Fingerprints were found on every one of them.' },
+    { title: 'Experience', shape: '■', colour: '#a87400', skills: 'Trading dashboards, order management systems, ETF apps, real-time tables, interactive charts', used: 'More than three years inside FinTech, at Credence Analytics. Client names are blacked out on purpose.' },
+    { title: 'Training', shape: '◆', colour: '#2f6b4f', skills: 'BSc in Computer Science, Google AI Professional Certificate, algorithms on NeetCode', used: 'Still in training, and does not deny it.' }
   ],
-  order: ['■', '▲', '●'],
 
   // Short lines: they are painted on the wall
   career: [
@@ -69,28 +58,28 @@ export const en: Content = {
 
   // Résumé view, from LinkedIn
   jobs: [
-    ['Assistant Software Developer (A2), Credence Analytics', 'April 2026 to now. Mumbai, hybrid.'],
+    ['Assistant Software Developer (A2), Credence Analytics', 'April 2026 to now. Mumbai, hybrid. Interfaces for trading dashboards, order management and ETF apps, with real-time tables and interactive charts.'],
     ['Assistant Software Consultant (A1), Credence Analytics', 'May 2023 to April 2026. Modular applications across the stack: React and Vue in front, Node.js, Express and SQL behind, joined up with micro-frontends.']
   ],
   education: [['BSc, Computer Science', 'Nagindas Khandwala College, June 2021 to March 2023.']],
   certificates: [['Google AI Professional Certificate', 'Google, August 2026.']],
 
   how: [
-    ['Measure, don\'t eyeball', 'If a screen should match its design, I compare values, not opinions.'],
-    ['One source of truth', 'State lives in one place, so big apps stay predictable.'],
-    ['Keep it light', 'Small bundles, lazy loading, cached requests, and no jumping layouts.'],
-    ['Show it early', 'A demo you can click settles more than a long document.'],
-    ['Learning now', 'AI-assisted engineering, with a Google AI certificate in 2026, and algorithms on NeetCode.']
+    ['Measure, never guess', 'A match is a number, not an opinion. I compare a screen with its design the way others compare fingerprints.'],
+    ['One version of the truth', 'State lives in one place. When every part tells the same story, big apps stay predictable.'],
+    ['Travel light', 'Small bundles, lazy loading, cached requests. A page that jumps around has something to hide.'],
+    ['Show the evidence early', 'A demo you can click settles more than a long report.'],
+    ['Never close the notebook', 'AI-assisted engineering, with a Google AI certificate in 2026, and algorithms on NeetCode.']
   ],
 
   cat: { name: 'PIXEL', facts: [
-    'Once built a running game because the Chrome dinosaur needed ninjas.',
-    'Practises algorithm problems on NeetCode.',
-    'Joined GitHub in March 2022 and put up a first shopping site that August.',
-    'Published a tool whose whole job is noticing the wrong shade of green.'
+    'The suspect built a whole running game because the Chrome dinosaur had no ninjas. I saw it.',
+    'Often seen on NeetCode, solving algorithm problems that nobody reported.',
+    'First sighted on GitHub in March 2022. By August there was a shopping site.',
+    'Published a tool whose only job is to catch the wrong shade of green. I am black. I was not a suspect.'
   ] },
 
-  next: { note: 'You looked in every corner. That is how I like to work too. Thank you for staying.', want: 'Freelance frontend contracts, SaaS MVP builds and part-time consulting.' },
+  next: { note: 'You searched every corner and left nothing unturned. That is how I like to work too. Good work, detective.', want: 'Freelance software contracts, SaaS MVP builds and part-time consulting.' },
 
-  drafts: [] // approved by Atul, 2026-12-26
+  drafts: ['the detective wording of 2026-12-26']
 };

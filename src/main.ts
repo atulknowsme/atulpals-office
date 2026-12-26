@@ -10,15 +10,17 @@ import { bindComputer, computerOpen, escapeComputer } from './desktop.ts';
 import { $ } from './dom.ts';
 import { dayNumber } from './games/sweeper-rules.ts';
 import { langFromPath, pathInLang, setLang, t } from './i18n.ts';
+import { bindLens } from './lens.ts';
 import { copyLetter, loadDraft, whenLetterEnds } from './letter.ts';
-import { applySettings, closePaper, examine, leave, loadRoom, nav, openProject, standUp, turnPage } from './office.ts';
+import { applySettings, closePaper, examine, leave, loadRoom, nav, openProject, standUp, turnPage, zoom } from './office.ts';
 import { say } from './panel.ts';
+import { listen } from './phone.ts';
 import { finishTyping, isTyping, paperOpen } from './paper.ts';
 import { applySound, sfx } from './sound.ts';
 
 app.lang = langFromPath(location.pathname); app.c = content[app.lang];
 await setLang(app.lang);
-loadDraft(); applySettings(); nav(); welcomeBack(); offerHindi(); bindComputer(); countVisit();
+loadDraft(); applySettings(); nav(); welcomeBack(); offerHindi(); bindComputer(); countVisit(); bindLens();
 whenLetterEnds(r => { if (r.kind !== 'fix') count(r.kind === 'sent' ? 'letter-sent' : 'letter-backup'); if (r.kind === 'sent') { sfx('paper'); setTimeout(sfx, 450, 'pin'); } });
 
 function welcomeBack(): void {
@@ -55,6 +57,7 @@ document.addEventListener('click', e => {
     case 'prev': return turnPage(-1);
     case 'nextp': return turnPage(1);
   }
+  if (d.call) return listen();
   if (d.letter === 'copy') return void copyLetter();
   if (d.go) { standUp(true); return void examine(d.go); }
   if (d.p) { standUp(true); return openProject(+d.p, app.opened === 'folder' ? 'folder' : 'shelf'); }
@@ -76,6 +79,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.key === 'Escape' && app.opened) leave();
+  if (document.body.classList.contains('play') && !(e.target as Element).closest?.('input,textarea') && !e.ctrlKey && !e.metaKey) { if (e.key === '+' || e.key === '=') zoom(1.25); if (e.key === '-') zoom(.8); }
   if (app.opened === 'safe' && /^\d$/.test(e.key)) $('#k' + e.key)?.click();
 });
 addEventListener('resize', drawStrings);

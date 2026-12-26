@@ -42,3 +42,12 @@ test('starting over keeps the chosen settings', () => {
   expect(s.data.got.size).toBe(0);
   expect(s.data.settings.graphics).toBe('high');
 });
+
+test('a case keeps its safe code between visits, and starting over changes it', () => {
+  const box = memory(), s = createStore(box); s.save(); const { digits, order } = s.data;
+  expect(createStore(box).data).toMatchObject({ digits, order });
+  const later = new Set(Array.from({ length: 20 }, () => { s.reset(); return s.data.digits + s.data.order; })); expect(later.size).toBeGreaterThan(15);
+});
+test.each([['1234', '0012'], ['12', '0123'], ['1123', '0123'], ['0123', '0123'], ['abcd', '3210']])('a damaged code %s %s is replaced', (digits, order) => {
+  const p = createStore(memory({ [KEY]: JSON.stringify({ digits, order }) })).data; expect(p.digits + p.order).not.toBe(digits + order); expect(p.digits).toMatch(/^[1-9]{4}$/);
+});

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { fakeTurnstile, open, start } from './helpers.ts';
+import { fakeTurnstile, open, openFile, start } from './helpers.ts';
 
 /* Faults found in review. Each of these failed before it was fixed. */
 const seed = (page: Page, s: object) => page.addInitScript(s => { if (!localStorage.getItem('atul-office-1')) localStorage.setItem('atul-office-1', JSON.stringify(s)); }, s);
@@ -37,7 +37,7 @@ test('Tab stays inside the computer and the project page, and Escape always work
   for (let i = 0; i < 14; i++) { await page.keyboard.press('Tab'); expect(await inside(page, '#pc') || await inside(page, 'body:not(:has(:focus))') || await page.evaluate(() => document.activeElement === document.body)).toBe(true); }
   await page.locator('#wins [data-win=how]').focus(); await page.keyboard.press('Enter'); await expect(page.locator('#w-how')).toBeHidden(); await expect(page.locator('#wins [data-win=how]')).toBeFocused();
   await page.evaluate(() => (document.activeElement as HTMLElement).blur()); await page.keyboard.press('Escape'); await expect(page.locator('#pc')).not.toHaveClass(/on/); await expect(page.locator('#go-computer')).toBeFocused();
-  await open(page, 'shelf'); await page.locator('#panel [data-p="3"]').click(); await expect(page.locator('#paper')).toHaveClass(/on/); await page.keyboard.press('Enter');
+  await openFile(page, 1); await page.keyboard.press('Enter');
   for (let i = 0; i < 9; i++) { await page.keyboard.press('Tab'); expect(await inside(page, '#paper') || await page.evaluate(() => document.activeElement === document.body)).toBe(true); }
 });
 

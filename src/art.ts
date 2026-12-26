@@ -1,7 +1,6 @@
 /* Small drawings used inside the panels. */
 import type { Pic } from './content/index.ts';
 import { esc } from './dom.ts';
-export const REEL = '<g class="reel"><circle r="17" fill="#e9dfc4"/><circle r="6" fill="#1a1512"/><path d="M0-17V-9M14.7 8.5L7.8 4.5M-14.7 8.5L-7.8 4.5" stroke="#1a1512" stroke-width="4"/></g>';
 export const PAW = '<svg class="paw" viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="40" rx="14" ry="11"/><ellipse cx="11" cy="26" rx="6" ry="8"/><ellipse cx="23" cy="14" rx="6" ry="9"/><ellipse cx="38" cy="14" rx="6" ry="9"/><ellipse cx="50" cy="26" rx="6" ry="8"/></svg>';
 export const SEAL = '<svg class="wax" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3C64 1 70 11 82 16C95 23 91 36 97 50C101 64 88 70 83 82C76 95 63 90 50 97C36 101 30 88 18 83C4 76 10 63 3 50C-1 36 12 30 17 18C24 5 37 10 50 3Z" fill="#a90f24"/><circle cx="50" cy="50" r="31" fill="#8c0a1c"/><circle cx="50" cy="50" r="31" fill="none" stroke="#d8445a" stroke-width="2"/><text x="50" y="65" text-anchor="middle" font-family="Abril Fatface,serif" font-size="42" fill="#cf3048">A</text></svg>';
 export const MARK: Record<string, string> = {

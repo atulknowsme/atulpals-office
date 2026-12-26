@@ -11,7 +11,7 @@ test.describe('with JavaScript off', () => {
   });
   test('the résumé shows every job, project, skill and contact link', async ({ page }) => {
     await page.goto('/resume/'); const sheet = page.locator('#sheet');
-    for (const text of [c.name, c.role, c.email, ...c.jobs.flat(), ...c.projects.map(p => p.name), ...c.books.map(b => b.skills), ...c.education.flat(), ...c.certificates.flat(), c.next.want]) await expect(sheet).toContainText(text);
+    for (const text of [c.name, c.role, c.email, ...c.jobs.flat(), ...c.projects.flatMap(p => [p.name, p.short]), ...c.books.slice(0, 2).map(b => b.skills), ...c.education.flat(), ...c.certificates.flat(), c.next.want]) await expect(sheet).toContainText(text);
     for (const s of c.social.filter(s => s.url)) await expect(sheet.locator(`a[href="${s.url}"]`)).toBeVisible();
   });
   test('pages look like paper, and buttons like brass, without any script', async ({ page }) => {
@@ -24,7 +24,7 @@ test.describe('with JavaScript off', () => {
 
 test('nothing scrolls sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
-  for (const path of ['/resume/', '/hi/resume/', '/projects/designlatch/', '/hi/projects/trading-screens/', '/nope']) {
+  for (const path of ['/resume/', '/hi/resume/', '/projects/designlatch/', '/hi/projects/bhag-naruto-bhag/', '/nope']) {
     await page.goto(path); expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(390);
     expect(await page.evaluate(() => { scrollTo(0, 9999); return scrollY; }), path + ' scrolls down').toBeGreaterThan(path === '/nope' ? -1 : 0);
   }

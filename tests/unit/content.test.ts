@@ -14,10 +14,14 @@ test('an unsafe social link is reported, an empty one is not', () => {
 });
 
 test('both languages describe the same projects, links and puzzle', () => {
-  const facts = (l: 'en' | 'hi') => { const c = content[l]; return { p: c.projects.map(p => [p.slug, p.link?.[1], p.pics.map(x => x.img ?? x.art)]), s: c.social.map(s => s.url), b: c.books.map(b => [b.shape, b.digit]), o: c.order, n: [c.jobs, c.education, c.certificates, c.career, c.how, c.cat.facts].map(x => x.length), e: c.email }; };
+  const facts = (l: 'en' | 'hi') => { const c = content[l]; return { p: c.projects.map(p => [p.slug, p.link?.[1], p.pics.map(x => x.img ?? x.art)]), s: c.social.map(s => s.url), b: c.books.map(b => b.shape), n: [c.jobs, c.education, c.certificates, c.career, c.how, c.cat.facts].map(x => x.length), e: c.email }; };
   expect(facts('hi')).toEqual(facts('en'));
 });
-test.each(['en', 'hi'] as const)('everything about Atul is approved, and Instagram has its stamp: %s', l => {
-  expect(contentProblems(content[l])).toEqual([]);
+test.each(['en', 'hi'] as const)('three cases, four books, and nobody is a frontend developer: %s', l => {
+  const c = content[l]; expect(c.projects.map(p => p.slug)).toEqual(['designlatch', 'bhag-naruto-bhag', 'this-office']); expect(c.books).toHaveLength(4);
+  expect(JSON.stringify(c)).not.toMatch(/(?<!micro-)front-?end|(?<!माइक्रो-)फ़्रंटएंड/i); for (const p of c.projects) for (const k of ['title', 'need', 'fix', 'short'] as const) expect(p[k], p.slug + ' ' + k).toBeTruthy();
+});
+test.each(['en', 'hi'] as const)('nothing but approval is missing, and Instagram has its stamp: %s', l => {
+  expect(contentProblems({ ...content[l], drafts: [] })).toEqual([]);
   expect(content[l].social.find(s => s.name === 'Instagram')).toMatchObject({ handle: 'atulknowsme', url: 'https://www.instagram.com/atulknowsme/' });
 });

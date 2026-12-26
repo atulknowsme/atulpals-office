@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { blockStorage, keepMoving, open, pick, roomReady, solve, start, watchErrors } from './helpers.ts';
+import { blockStorage, keepMoving, open, openFile, pick, roomReady, solve, start, watchErrors } from './helpers.ts';
 
 const panel = (page: Page) => page.locator('#panel');
 const putDown = (page: Page) => page.keyboard.press('Escape');
@@ -24,27 +24,28 @@ test('the case finishes when the browser saves nothing', async ({ page }) => { a
 
 test('a second wrong try gives a hint: board, computer and safe', async ({ page }) => {
   await start(page); await open(page, 'board'); const msg = page.locator('#msg');
-  await page.locator('#l0').click(); await page.locator('#r1').click(); await expect(msg).toHaveText("That string won't hold.");
-  await page.locator('#r2').click(); await expect(msg).toContainText('Try “A tool that scores'); await putDown(page);
+  await page.locator('#l0').click(); await page.locator('#r1').click(); await expect(msg).toHaveText('The string snaps. Wrong method.');
+  await page.locator('#r2').click(); await expect(msg).toContainText('Try “A tool that checks real pages'); await putDown(page);
   await open(page, 'safe'); await expect(panel(page)).toContainText('No power'); await putDown(page);
   await open(page, 'computer'); const pw = page.locator('#pw'), hint = page.locator('#pmsg');
   await pw.fill('cat'); await pw.press('Enter'); await expect(hint).toHaveText('That is not it.');
-  await pw.fill('dog'); await pw.press('Enter'); await expect(hint).toContainText('read the collar');
+  await pw.fill('dog'); await pw.press('Enter'); await expect(hint).toContainText('read the collar of the witness');
   await pw.fill('पिक्सेल'); await pw.press('Enter'); await expect(page.locator('#w-how')).toBeVisible(); await putDown(page); await putDown(page);
   await expect(page.locator('#pc')).not.toHaveClass(/on/); await open(page, 'safe');
-  await expect(page.locator('#k1')).toBeVisible(); await page.keyboard.type('111'); await expect(msg).toHaveText('The safe stays shut.');
-  await page.keyboard.type('222'); await expect(msg).toContainText('The ultraviolet lamp shows the order');
+  await expect(page.locator('#k1')).toBeVisible(); await page.keyboard.type('1111'); await expect(msg).toHaveText('Nothing. The safe stays shut.');
+  await page.keyboard.type('2222'); await expect(msg).toContainText('The ultraviolet lamp shows the order');
 });
 
 test('a sealed box offers both ways in; a project types itself once', async ({ page }) => {
   await keepMoving(page); await start(page); await roomReady(page); await pick(page, 'p0');
   await expect(page.getByRole('button', { name: 'Solve it on the board' })).toBeVisible();
   await page.getByRole('button', { name: 'Break the seal' }).click();
-  const sheet = page.locator('#sheet'); await expect(sheet).toContainText('The design says one shade of green');
+  const sheet = page.locator('#sheet'); await expect(sheet).toContainText('The design named one shade of green');
   await expect(sheet.locator('i:not(.t)').first()).toBeAttached(); await sheet.click(); await expect(sheet.locator('i:not(.t)')).toHaveCount(0);
   await expect(sheet.getByRole('link', { name: 'A page to share' })).toHaveAttribute('href', '/projects/designlatch/');
-  await putDown(page); await page.getByRole('button', { name: /DesignLatch/ }).click(); await expect(sheet).toContainText('The design says'); await expect(sheet.locator('i')).toHaveCount(0);
-  await page.keyboard.press('ArrowRight'); await expect(sheet.locator('h2')).toHaveText('Bhag Naruto Bhag'); // the two sealed ones are skipped
+  await putDown(page); await page.getByRole('button', { name: /DesignLatch/ }).click(); await expect(sheet).toContainText('The design named'); await expect(sheet.locator('i')).toHaveCount(0);
+  await putDown(page); await putDown(page); await openFile(page, 2); await page.keyboard.press('ArrowRight'); await expect(sheet.locator('h2')).toHaveText('DesignLatch');
+  await page.keyboard.press('ArrowRight'); await expect(sheet.locator('h2')).toHaveText('This Office'); // the sealed one is skipped
 });
 
 /** Waits for the room first: while it settles in, a slow computer can stall for seconds. */
@@ -83,4 +84,10 @@ test('starting over asks first, then clears the case but keeps the settings', as
   await logIn(page); await page.locator('#i-set').press('Enter'); await page.getByRole('button', { name: 'Start over' }).click();
   await page.getByRole('button', { name: 'Really clear everything?' }).click(); await expect(page.locator('#start')).toHaveText('Search the office');
   await expect(page.locator('html')).toHaveAttribute('data-level', 'low');
+});
+
+test('every new case has a new safe code, and leaving midway keeps it', async ({ page }) => {
+  const code = async () => { await open(page, 'books'); await expect(panel(page)).toHaveClass(/on/); for (const i of [0, 1, 2, 3]) await page.locator(`#b${i}`).press('Enter'); const d = await page.locator('.spines button big:last-child').allInnerTexts(); await putDown(page); return d.join(''); };
+  await start(page); const first = await code(); await page.reload(); await page.locator('body.ready').waitFor(); await page.locator('#start').click(); expect(await code()).toBe(first);
+  const others = new Set<string>(); for (let i = 0; i < 3; i++) { await page.evaluate(() => localStorage.clear()); await page.reload(); await page.locator('body.ready').waitFor(); await page.locator('#start').click(); others.add(await code()); } expect([...others].some(c => c !== first)).toBe(true);
 });

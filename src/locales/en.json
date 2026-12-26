@@ -2,40 +2,45 @@
   "header": { "brand": "Atul Pal's office", "caseFile": "Case file", "count": "{{n}} of 7", "resume": "Résumé", "resumeLong": "Just show me the résumé", "settings": "Settings" },
   "intro": {
     "title": "Who is Atul Pal?",
-    "lead": "Someone keeps making live screens match their designs, then leaves before anyone can say thanks. This is their office. Every clue tells you something about them.",
-    "start": "Search the office", "direct": "Straight to the computer", "small": "The story is fiction. The work is real.",
-    "continue": "Continue the case ({{n}} of 7)", "look": "Look around the office",
-    "back": "Welcome back. Your case file is where you left it.",
-    "closedNew": "Welcome back, detective. The case is closed, but the computer has a new board today.",
+    "lead": "Someone in Mumbai keeps fixing screens and leaves without a word. There is one suspect, and this is the office. Seven clues are hidden here. Find them before the rain stops.",
+    "start": "Search the office", "direct": "Straight to the computer", "small": "The mystery is invented. The work is real.",
+    "continue": "Continue the case ({{n}} of 7)", "look": "Return to the scene",
+    "back": "Back on the case, detective. Your file is where you left it.",
+    "closedNew": "Welcome back, detective. This case is closed, but the computer has a new board today.",
     "closedDone": "Welcome back, detective. The case is closed, and you have finished today's board. Cable Run is still waiting."
   },
   "say": {
-    "startMouse": "Click what glints. The phone is blinking.", "startTouch": "Drag to look around. Tap what glints. The phone is blinking.",
-    "welcome": "Welcome back. Your case file is as you left it.", "newPage": "New page in the case file: {{page}}",
-    "plainBulb": "An ordinary bulb. The socket would take a different one.", "uv": "Ultraviolet on. There is writing on the wall.",
+    "startMouse": "Click what glints. Scroll to look closer. The phone is blinking.", "startTouch": "Drag to look around, pinch to look closer, tap what glints. Start with the phone.",
+    "welcome": "Back on the case. Nothing has been touched.", "newPage": "New evidence filed: {{page}}",
+    "plainBulb": "An ordinary bulb. The socket would take a different one.", "uv": "Ultraviolet on. Someone wrote on the wall.",
     "safePower": "The safe hums. Its keypad has power.", "notSent": "Your letter was not sent. It is safe on this device: open the letter to try again.", "doubleClick": "Double-click to open",
     "still": "This computer moves the 3D room too slowly, so it now stands still. The buttons below open everything in it.",
     "no3d": "The 3D room cannot run here. The buttons below open everything in it."
   },
-  "clue": { "phone": "Phone", "board": "Evidence board", "books": "Books", "lamp": "Lamp", "computer": "Old computer", "cat": "The cat", "safe": "Safe", "letter": "Write to me", "shelf": "Projects" },
-  "title": { "phone": "Who is this?", "board": "The projects", "books": "The skills", "lamp": "The career path", "computer": "How I work", "cat": "The person", "safe": "What's next" },
-  "try": { "phone": "Try the phone", "board": "Try the evidence board", "books": "Try the books", "lamp": "Try the lamp", "computer": "Try the old computer", "cat": "Try the cat", "safe": "Try the safe" },
-  "aria": { "room": "A detective's office at night. Press Tab for a list of everything you can examine.", "nav": "Things to examine", "close": "Put it down", "paper": "Project file", "pc": "The old computer" },
-  "draw": { "statement": "Statement", "who": "Who is Atul?", "receipts": "Receipts", "slow": "Slow", "manual": "Manual", "broken": "Broken", "fixed": "Fixed?", "dear": "Dear {{name}},", "user": "User: {{name}}", "password": "Password: _" },
+  "clue": { "phone": "Phone", "board": "Evidence board", "books": "Books", "lamp": "Lamp", "computer": "Old computer", "cat": "The cat", "safe": "Safe", "letter": "Write to me", "shelf": "Case boxes" },
+  "title": { "phone": "The suspect", "board": "The cases", "books": "The record", "lamp": "The trail", "computer": "The method", "cat": "The witness", "safe": "The next move" },
+  "try": { "phone": "Answer the phone", "board": "Work the evidence board", "books": "Search the books", "lamp": "Check the lamp", "computer": "Get into the old computer", "cat": "Question the cat", "safe": "Crack the safe" },
+  "aria": { "room": "A detective's office at night. Press Tab for a list of everything you can examine.", "nav": "Things to examine", "close": "Put it down", "paper": "Case report", "pc": "The old computer" },
+  "draw": { "statement": "Statement", "who": "Who is Atul?", "receipts": "Receipts", "slow": "2 a.m.", "manual": "The notes", "broken": "The trail", "fixed": "Solved?", "dear": "Dear {{name}},", "user": "User: {{name}}", "password": "Password: _" },
   "phone": {
-    "title": "One new message", "tape": "Messages",
-    "first": "“You've reached the office of <b>{{name}}</b>, {{role}}. {{intro}} Leave a message.”", "then": "Then a second voice, in a hurry:",
-    "second": "“It's me. I changed the safe again. The wall gives you the order, the books give you the numbers. And start with the board. There's something taped behind it.”"
+    "title": "Someone is on the line",
+    "listening": "The receiver is at your ear.",
+    "done": "The line goes dead.",
+    "again": "Listen again",
+    "silent": "The line is silent, but somebody wrote the call down.",
+    "first": ["You've reached the office of {{name}}, {{role}}.", "By day I build financial software in React, Vue and Node.", "By night I hunt the gap between the design and the live screen.", "If something looks wrong on yours, leave a message."],
+    "then": "Then a second voice, in a hurry:",
+    "second": ["It's me. Somebody is looking into you, so I changed the safe.", "The wall gives the order. The books give the numbers.", "Start with the board. There is something taped behind it."]
   },
   "board": {
-    "title": "Three problems, three fixes", "todo": "Tie each problem to what solved it. Each match breaks the seal on a project file.",
+    "title": "Three crimes, three methods", "todo": "Tie each crime to how it was solved. Every match breaks the seal on a case box.",
     "done": "Every string is tied. Behind the board was an <b>ultraviolet bulb</b>. It fits the desk lamp.", "toLamp": "Try the bulb in the lamp",
-    "pickLeft": "Pick a problem on the left first.", "wrong": "That string won't hold.", "wrongHint": "That string won't hold. Try “{{fix}}”.", "right": "The seal on “{{name}}” breaks."
+    "pickLeft": "Pick a crime on the left first.", "wrong": "The string snaps. Wrong method.", "wrongHint": "The string snaps again. Try “{{fix}}”.", "right": "It holds. The seal on “{{name}}” breaks."
   },
-  "books": { "title": "Three books in use", "lead": "The rest are dusty. Pull one out." },
-  "lamp": { "title": "Written in invisible ink", "order": "And three shapes, in this order:", "off": "Switch back to the ordinary bulb" },
+  "books": { "title": "Four books without dust", "lead": "Somebody uses these. Pull one out: there is a number inside." },
+  "lamp": { "title": "The trail, in invisible ink", "order": "And under it four shapes, in this order:", "off": "Switch back to the ordinary bulb" },
   "cat": {
-    "title": "Witness statement", "name": "Name", "nameIs": "{{name}}, as on the collar", "job": "Occupation", "jobIs": "Cat", "knows": "What the witness knows about {{name}}", "signed": "Signed", "again": "Pet it again",
+    "title": "Witness statement", "name": "Name", "nameIs": "{{name}}, as on the collar", "job": "Occupation", "jobIs": "Cat. Night shift.", "knows": "What the witness saw", "signed": "Signed", "again": "Question it again",
     "hint": {
       "board": "It keeps staring at the evidence board. Something taped behind it?", "lamp": "It bats at the lamp. Try the new bulb.", "computer": "It sits on the keyboard. Its computer, so its password?",
       "books": "It rubs its chin on the books.", "safe": "It yawns by the safe. The wall said {{order}}", "closed": "Case closed. It would like dinner."
@@ -43,20 +48,20 @@
   },
   "safe": {
     "noPower": "No power", "noPowerText": "The keypad is dark. A cable runs across the desk to the old computer. Perhaps someone needs to log in.", "toPc": "Go to the computer",
-    "title": "Three digits", "clear": "Clear", "open": "Click. The door is moving.", "wrong": "The safe stays shut.",
-    "wrongHint": "The safe stays shut. The ultraviolet lamp shows the order of the shapes. Each book has a shape and a number."
+    "title": "Four digits stand between you and the truth", "clear": "Clear", "open": "Click. The door is moving.", "wrong": "Nothing. The safe stays shut.",
+    "wrongHint": "Still shut. The ultraviolet lamp shows the order of the shapes. Each book has a shape and a number."
   },
   "shelf": {
-    "title": "Project files", "lead": "One box for each project. Open one to read its page.", "no": "No. {{n}}", "sealed": "Sealed", "read": "Read",
-    "sealText": "A wax seal holds this box shut. The evidence board can break it.", "solve": "Solve it on the board", "force": "Break the seal", "back": "Back to the shelf"
+    "title": "Case boxes", "lead": "One box for each case. Break the seal to read the report.", "no": "Case {{n}}", "sealed": "Sealed", "read": "Examined",
+    "sealText": "Red wax, unbroken. The evidence board holds the key to this one.", "solve": "Solve it on the board", "force": "Break the seal", "back": "Back to the shelf"
   },
-  "paper": { "no": "Project file No. {{n}}", "problem": "The problem", "built": "What I built", "result": "The result", "tools": "Built with", "link": "See it", "page": "A page to share", "prev": "Previous", "close": "Put it back", "next": "Next" },
-  "file": { "title": "The case file", "found": "{{n}} of 7 pages found.", "pick": "Pick a blank page to go to its clue.", "blank": "Blank page" },
+  "paper": { "no": "Case report {{n}}", "problem": "The crime", "built": "The method", "result": "The verdict", "tools": "Tools found at the scene", "link": "See the evidence", "page": "A page to share", "prev": "Previous", "close": "Put it back", "next": "Next" },
+  "file": { "title": "The case file", "found": "{{n}} of 7 clues on file.", "pick": "Pick a blank page to follow its lead.", "blank": "Blank page" },
   "resume": {
     "summary": "About", "experience": "Experience", "projects": "Projects", "skills": "Skills", "education": "Education", "certificate": "Certificate", "looking": "Looking for", "contact": "Contact",
     "pdf": "Download PDF", "office": "Visit the office", "all": "All projects"
   },
-  "ending": { "tallyLong": "{{n}} of 7 pages", "closed": "Case closed", "title": "What's next", "looking": "I'm looking for: {{want}}", "tally": "{{n}} of 7 pages, {{min}} min {{sec}} s", "write": "Write back to me", "resume": "See the résumé", "play": "Play on the computer" },
+  "ending": { "tallyLong": "{{n}} of 7 pages", "closed": "Case closed", "title": "The next move", "looking": "I'm looking for: {{want}}", "tally": "{{n}} of 7 pages, {{min}} min {{sec}} s", "write": "Send word to the suspect", "resume": "See the résumé", "play": "Play on the computer" },
   "letter": {
     "title": "Write to me", "dear": "Dear {{name}},", "placeholder": "A project, a job, a question, or just hello", "yours": "Yours,", "yourName": "Your name", "reply": "Write back to me at", "yourEmail": "you@example.com",
     "send": "Seal and send", "sending": "Sealing it", "privacy": "Your letter goes to my inbox. This site keeps no copy.", "find": "Or find me here", "trap": "Leave this empty",
@@ -73,9 +78,9 @@
   },
   "pc": {
     "boot": ["PALTRONIC 95", "Memory check ........ 640K, plenty", "Cat on keyboard ..... yes", "Coffee .............. on the desk"], "welcome": "Welcome back.", "locked": "Locked by owner.",
-    "login": "Log in", "passwordFor": "Password for {{name}}", "passwordHint": "It's a name. You may have met its owner.", "forgot": "Forgot password?", "tip": "Hint: read the collar on the one who sits on the safe.", "wrong": "That is not it.",
+    "login": "Log in", "passwordFor": "Password for {{name}}", "passwordHint": "It's a name. You may have met its owner.", "forgot": "Forgot password?", "tip": "Hint: read the collar of the witness on the safe.", "wrong": "That is not it.",
     "standUp": "Stand up", "shutDown": "Shut down", "bye": "It is now safe to pet the cat.", "minimise": "Minimise", "close": "Close",
-    "how": "How I work.txt", "file": "Case file", "sweep": "Bug Sweeper", "snake": "Cable Run", "set": "Settings",
+    "how": "Method.txt", "file": "Case file", "sweep": "Bug Sweeper", "snake": "Cable Run", "set": "Settings",
     "wallpaper": "Wallpaper", "teal": "Teal", "plum": "Plum", "moss": "Moss", "rust": "Rust", "motionOn": "Less motion: on", "motionOff": "Less motion: off",
     "resetText": "Start over clears the case file, scores and streak from this browser.", "reset": "Start over", "resetSure": "Really clear everything?"
   },

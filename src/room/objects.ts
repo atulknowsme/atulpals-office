@@ -19,7 +19,7 @@ export interface Frame {
   data: Progress;
 }
 
-export function buildObjects({ T, S, mat, hot, group, add, box, cyl, sph, tex, pic, grit, plaster }: Kit, content: Content) {
+export function buildObjects({ T, S, mat, hot, group, add, box, cyl, sph, tex, pic, grit, plaster }: Kit, content: Content, shapes: string[]) {
   /** Shrinks a line of text until it fits its card. */
   const fit = (c: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, family: string, max: number) => {
     do c.font = `${size}px ${family}`;
@@ -274,6 +274,19 @@ export function buildObjects({ T, S, mat, hot, group, add, box, cyl, sph, tex, p
     return { g, seal, out: 0, z: 0.02 };
   });
 
+  // The lower shelf: old ledgers from cases long closed
+  let lx = -W / 2 + 0.12;
+  [
+    ['#5b2a2a', 0.86, 0.17], ['#34483f', 0.94, 0.2], ['#6b5330', 0.8, 0.15], ['#2f3a4d', 0.98, 0.22], ['#4a3140', 0.88, 0.16], ['#6b5330', 0.92, 0.2], ['#34483f', 0.84, 0.18]
+  ].forEach(([colour, h, w]) => {
+    const wide = w as number, high = h as number;
+    lx += wide / 2;
+    add(sh, box(wide, high, 0.6), mat(colour as string, 0.7), lx, 0.04 + high / 2, 0);
+    [0.18, 0.82].forEach(k => add(sh, box(wide + 0.008, 0.02, 0.61, 0.003), mat('#b8923f', 0.4, 0.7), lx, 0.04 + high * k, 0));
+    lx += wide / 2 + 0.012;
+  });
+  [0, 1, 2].forEach(i => add(sh, box(0.86 - i * 0.08, 0.13, 0.58), mat(['#4a3140', '#6b5330', '#2f3a4d'][i]!, 0.7), 0.82, 0.105 + i * 0.13, 0, 0, i * 0.12 - 0.1));
+
   // Things a detective would own: a clock on real time, a hat, a mug, a pen, a picture of the cat
   const ck = group(null, 1.5, 4.98, -2.9),
     hands: InstanceType<typeof T.Group>[] = [];
@@ -478,7 +491,7 @@ export function buildObjects({ T, S, mat, hot, group, add, box, cyl, sph, tex, p
       });
       c.textAlign = 'center';
       c.font = '120px sans-serif';
-      c.fillText(content.order.join('  '), w / 2, 940);
+      c.fillText(shapes.join('  '), w / 2, 940);
     })
   });
   const inkP = new T.Mesh(new T.PlaneGeometry(2.3, 2.87), ink);
@@ -489,10 +502,10 @@ export function buildObjects({ T, S, mat, hot, group, add, box, cyl, sph, tex, p
   const gilt = mat('#c9a24a', 0.35, 0.8),
     bk = group('books', -4.75, 0, -1.2);
   let bx = -0.95;
-  // The three books in the puzzle stand between plain ones
+  // The four books in the puzzle stand between plain ones
   const dusty = (colour: string, h: number, w: number) => ({ colour, h, w, title: '', shape: '' }),
     used = content.books.map(b => ({ ...b, h: 1.4, w: 0.32 }));
-  [dusty('#3d4a46', 1.1, 0.2), used[0]!, dusty('#6a5648', 1.0, 0.22), used[1]!, dusty('#2f3b52', 1.25, 0.18), used[2]!, dusty('#5a3340', 1.15, 0.2)].forEach(b => {
+  [dusty('#3d4a46', 1.1, 0.2), used[0]!, used[1]!, dusty('#6a5648', 1.0, 0.22), used[2]!, used[3]!, dusty('#5a3340', 1.15, 0.2)].forEach(b => {
     const { w, h, colour: col } = b;
     bx += w / 2;
     add(bk, box(w, h, 0.95), mat(col, 0.55), bx, h / 2, 0);

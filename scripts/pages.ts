@@ -22,7 +22,7 @@ export async function buildPages(all: Record<Lang, Content> = content, langs: La
   for (const lang of langs) {
     await setLang(lang);
     const c = all[lang], who = { name: c.name, role: c.role }, other = langs.find(l => l !== lang);
-    const person = { '@type': 'Person', name: c.name, jobTitle: c.role, url: site + here(''), address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' }, knowsAbout: c.books.map(b => b.skills).join(', ').split(', '), sameAs: c.social.map(s => s.url).filter(Boolean) };
+    const person = { '@type': 'Person', name: c.name, jobTitle: c.role, url: site + here(''), address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' }, knowsAbout: c.books.slice(0, 2).map(b => b.skills).join(', ').split(', '), sameAs: c.social.map(s => s.url).filter(Boolean) };
     const add = (path: string, title: string, description: string, html: string, data: object | null, office = false) => {
       const address = site + path, preview = `${site}/img/preview-${lang}.jpg`, listed = data !== null;
       const links = !listed ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${address}">` + (other ? [...langs.map(l => [l, l]), ['x-default', 'en']].map(([name, l]) => `<link rel="alternate" hreflang="${name}" href="${site}${pathInLang(path, l as Lang)}">`).join('') : '');
@@ -34,7 +34,7 @@ export async function buildPages(all: Record<Lang, Content> = content, langs: La
     };
     add(here(''), t('page.homeTitle', who), t('page.homeText', who), shell(c), { '@type': 'ProfilePage', url: site + here(''), mainEntity: person }, true);
     add(here('resume/'), t('page.resumeTitle', who), t('page.resumeText', who), resumeSheet(c), { '@type': 'ProfilePage', url: site + here('resume/'), mainEntity: person });
-    c.projects.forEach((p, i) => { const path = here(`projects/${p.slug}/`); add(path, t('page.projectTitle', { ...who, project: p.name }), `${p.problem} ${p.built}`, projectSheet(p, i, true), { '@type': 'CreativeWork', name: p.name, description: p.built, url: site + path, author: { '@type': 'Person', name: c.name, url: site + here('') }, ...(p.link ? { sameAs: p.link[1] } : {}) }); });
+    c.projects.forEach((p, i) => { const path = here(`projects/${p.slug}/`); add(path, t('page.projectTitle', { ...who, project: p.name }), p.short, projectSheet(p, i, true), { '@type': 'CreativeWork', name: p.name, description: p.built, url: site + path, author: { '@type': 'Person', name: c.name, url: site + here('') }, ...(p.link ? { sameAs: p.link[1] } : {}) }); });
     add(here('404.html'), t('page.missingTitle'), t('page.missingText'), `<h1>${t('page.missingTitle')}</h1><p>${t('page.missingText')}</p><div class="row"><a class="btn" href="${here('')}">${t('page.toOffice')}</a></div>`, null);
   }
   return out;

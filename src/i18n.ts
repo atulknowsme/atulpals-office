@@ -20,7 +20,7 @@ export async function setLang(to: Lang): Promise<void> {
 /** An address inside the site, in the current language: here('resume/') */
 export const here = (path: string): string => pathInLang('/' + path, lang);
 export const t = (key: string, vars?: Record<string, string | number>): string => i18next.t(key, vars ?? {}) as string;
-export const lines = (key: string): string[] => i18next.t(key, { returnObjects: true }) as unknown as string[];
+export const lines = (key: string, vars?: Record<string, string>): string[] => i18next.t(key, { ...vars, returnObjects: true }) as unknown as string[];
 
 /** The pieces a typewriter adds one at a time. A Hindi letter and its vowel sign are one piece. */
 export const typed = (text: string, l: Lang): string[] =>

@@ -1,18 +1,20 @@
 import { expect, test } from 'vitest';
 import { content } from '../../src/content/index.ts';
-import { isPassword, isSealed, nextHint, safeCode } from '../../src/rules.ts';
+import { isPassword, isSealed, nextHint, safeCode, shapesInOrder } from '../../src/rules.ts';
 import { createStore } from '../../src/state.ts';
 
-test('the safe opens with 274 in both languages', () => {
-  expect(safeCode(content.en)).toBe('274');
-  expect(safeCode(content.hi)).toBe('274');
+test('the wall and the books together open the safe', () => {
+  const p = createStore(null).data; p.digits = '7429'; p.order = '2013';
+  expect(shapesInOrder(content.en, p)).toEqual(['■', '▲', '●', '◆']); expect(safeCode(p)).toBe('2749');
 });
-
-test('only the first three projects start sealed', () => {
-  const p = createStore(null).data;
-  expect([0, 1, 2, 3, 4, 5].map(i => isSealed(i, p))).toEqual([true, true, true, false, false, false]);
-  p.open.add(1);
-  expect(isSealed(1, p)).toBe(false);
+test('every new case has its own code', () => {
+  const codes = Array.from({ length: 60 }, () => createStore(null).data), all = new Set(codes.map(safeCode));
+  expect(all.size).toBeGreaterThan(45); expect(new Set(codes.map(p => p.order)).size).toBeGreaterThan(8);
+  for (const p of codes) { expect(p.digits).toMatch(/^[1-9]{4}$/); expect(new Set(p.digits).size).toBe(4); expect([...p.order].sort().join('')).toBe('0123'); }
+});
+test('every project starts sealed', () => {
+  const p = createStore(null).data; expect(content.en.projects.map((_x, i) => isSealed(i, p))).toEqual([true, true, true]);
+  p.open.add(1); expect(isSealed(1, p)).toBe(false);
 });
 
 test('the cat hints at the next step, in order', () => {
@@ -20,7 +22,7 @@ test('the cat hints at the next step, in order', () => {
   p.pinned = new Set([0, 1, 2]); seen.push(nextHint(p));
   s.solve('lamp'); seen.push(nextHint(p));
   s.solve('computer'); seen.push(nextHint(p));
-  p.books = new Set([0, 1, 2]); seen.push(nextHint(p));
+  p.books = new Set([0, 1, 2]); expect(nextHint(p)).toBe('books'); p.books.add(3); seen.push(nextHint(p));
   s.solve('safe'); seen.push(nextHint(p));
   expect(seen).toEqual(['board', 'lamp', 'computer', 'books', 'safe', 'closed']);
 });

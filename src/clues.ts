@@ -6,6 +6,7 @@ import { find, openProject } from './office.ts';
 import { show } from './panel.ts';
 import { safeCode } from './rules.ts';
 import { sfx } from './sound.ts';
+import { BOOKS } from './state.ts';
 import { bookPage, VIEWS } from './views.ts';
 
 let tries = 0, left: number | null = null, digits = '';
@@ -38,16 +39,16 @@ export function drawStrings(): void {
 
 /* ---------- Books: each one hides a digit ---------- */
 export function pullBook(i: number, b: Element): void {
-  const { books } = app.store.data, book = app.c.books[i]!;
-  books.add(i); app.store.save(); b.classList.add('out'); b.lastElementChild!.textContent = String(book.digit); $('#bookp').innerHTML = bookPage(escaped(app.c).books[i]!); sfx('book');
+  const { books } = app.store.data;
+  books.add(i); app.store.save(); b.classList.add('out'); b.lastElementChild!.textContent = app.store.data.digits[i]!; $('#bookp').innerHTML = bookPage(escaped(app.c).books[i]!, i); sfx('book');
   if (books.size === app.c.books.length) find('books');
 }
 
 /* ---------- Safe ---------- */
 export function pressKey(k: string): void {
   if (app.store.data.got.has('safe')) return; sfx('beep');
-  digits = k === 'clear' ? '' : (digits.length > 2 ? '' : digits) + k; $('#code').textContent = digits.padEnd(3, '·'); if (digits.length < 3) return;
-  if (digits !== safeCode(app.c)) { message(t(++tries > 1 ? 'safe.wrongHint' : 'safe.wrong'), true); return sfx('wrong'); }
+  digits = k === 'clear' ? '' : (digits.length >= BOOKS ? '' : digits) + k; $('#code').textContent = digits.padEnd(BOOKS, '·'); if (digits.length < BOOKS) return;
+  if (digits !== safeCode(app.store.data)) { message(t(++tries > 1 ? 'safe.wrongHint' : 'safe.wrong'), true); return sfx('wrong'); }
   app.store.data.finished = Date.now(); message(t('safe.open')); sfx('safe'); find('safe');
   const v = app.visit; setTimeout(() => { if (v === app.visit) show('safe', 'letter', VIEWS.safe!()); }, calm() ? 0 : 1800);
 }
