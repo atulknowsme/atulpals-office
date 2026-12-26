@@ -81,5 +81,5 @@ export const en: Content = {
 
   next: { note: 'You searched every corner and left nothing unturned. That is how I like to work too. Good work, detective.', want: 'Freelance software contracts, SaaS MVP builds and part-time consulting.' },
 
-  drafts: []
+  drafts: ['the hire page of 2026-12-26']
 };

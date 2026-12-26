@@ -2,9 +2,10 @@
 import type { Content } from './content/index.ts';
 import { esc } from './dom.ts';
 import { here, t } from './i18n.ts';
+import { handleOf } from './sheets.ts';
 
 /** Plain links to every page: for search engines, and for visitors without JavaScript. */
-export const siteLinks = (c: Content): string => `<a href="${here('resume/')}">${t('header.resume')}</a>${c.projects.map(p => `<a href="${here(`projects/${p.slug}/`)}">${esc(p.name)}</a>`).join('')}`;
+export const siteLinks = (c: Content): string => `<a href="${here('resume/')}">${t('header.resume')}</a><a href="${here('hire/')}">${t('hire.link')}</a>${c.projects.map(p => `<a href="${here(`projects/${p.slug}/`)}">${esc(p.name)}</a>`).join('')}`;
 
 export const shell = (c: Content): string => `<canvas id="room" aria-label="${t('aria.room')}"></canvas>
 <div id="film"></div><div id="scrim"></div>
@@ -14,7 +15,7 @@ export const shell = (c: Content): string => `<canvas id="room" aria-label="${t(
   <p id="lead">${t('intro.lead')}</p>
   <div class="row"><button id="start">${t('intro.start')}</button><button id="direct" class="tape" hidden>${t('intro.direct')}</button></div>
   <small>${t('intro.small')}</small>
-  <div id="plain" class="plain"><p>${esc(`${c.name}, ${c.role}, ${c.place}. ${c.intro}`)}</p>${siteLinks(c)}</div>
+  <div id="plain" class="plain"><p>${esc(`${c.name} (${handleOf(c)}), ${c.role}, ${c.place}. ${c.intro}`)}</p>${siteLinks(c)}</div>
 </section>
 <div id="tag" aria-hidden="true"></div>
 <div id="say" role="status"></div>

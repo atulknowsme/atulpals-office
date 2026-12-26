@@ -9,7 +9,7 @@ const at = (path: string, from: Page[] = pages) => from.find(p => p.path === pat
 const data = (p: Page) => JSON.parse(html(p).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]!);
 
 test('there is a home, a résumé and a page for each project, in both languages', () => {
-  const en = ['/', '/resume/', ...content.en.projects.map(p => `/projects/${p.slug}/`)];
+  const en = ['/', '/resume/', '/hire/', ...content.en.projects.map(p => `/projects/${p.slug}/`)];
   expect(listed.map(p => p.path).sort()).toEqual([...en, ...en.map(p => '/hi' + p)].sort());
 });
 test('every page has one h1, its own language, title and description, and a canonical address', () => {
@@ -21,13 +21,24 @@ test('every page has one h1, its own language, title and description, and a cano
   for (const lang of ['en', 'hi']) { const mine = listed.filter(p => p.lang === lang); for (const k of ['title', 'description'] as const) expect(new Set(mine.map(p => p[k])).size).toBe(mine.length); }
 });
 test('both languages of a page point at each other', () => {
-  for (const p of listed) { const bare = p.path.replace(/^\/hi/, ''), h = html(p); for (const [l, path] of [['en', bare], ['hi', '/hi' + bare], ['x-default', bare]]) expect(h).toContain(`<link rel="alternate" hreflang="${l}" href="${SITE}${path}">`); }
+  for (const p of listed) { const bare = p.path.replace(/^\/hi(?=\/)/, ''), h = html(p); for (const [l, path] of [['en', bare], ['hi', '/hi' + bare], ['x-default', bare]]) expect(h).toContain(`<link rel="alternate" hreflang="${l}" href="${SITE}${path}">`); }
 });
 test('the structured data names Atul and only links that exist', () => {
   const d = data(at('/resume/')); expect(d['@type']).toBe('ProfilePage');
   expect(d.mainEntity).toMatchObject({ '@type': 'Person', name: 'Atul Pal', sameAs: content.en.social.filter(s => s.url).map(s => s.url) });
   expect(data(at('/projects/designlatch/'))).toMatchObject({ '@type': 'CreativeWork', name: 'DesignLatch', author: { name: 'Atul Pal' } });
 });
+test('searches for the handle or the office can find the site', () => {
+  for (const path of ['/', '/hi/']) { const p = at(path); expect(p.title).toContain('atulknowsme'); const [person, site] = [data(p)['@graph'][0].mainEntity, data(p)['@graph'][1]];
+    expect(person.alternateName).toContain('atulknowsme'); expect(person.alternateName).toContain(path === '/' ? 'अतुल पाल' : 'Atul Pal'); expect(site).toMatchObject({ '@type': 'WebSite', url: SITE + '/', name: "Atul Pal's office" }); expect(site.alternateName).toContain('atulknowsme'); }
+  for (const p of listed) expect(html(p).replace(/<head>.*<\/head>/s, ''), p.path).toContain(/resume|hire/.test(p.path) ? 'atulknowsme' : '');
+});
+test('the hire page says who, what and where, and every page links to it', () => {
+  const h = html(at('/hire/')); expect(h).toContain('<h1>Hire a software developer in Mumbai</h1>'); for (const w of ['Atul Pal', 'software engineer', content.en.next.want, 'mailto:' + content.en.email]) expect(h).toContain(w);
+  expect(data(at('/hire/'))).toMatchObject({ '@type': 'Service', provider: { '@type': 'Person', name: 'Atul Pal' }, areaServed: { name: 'Mumbai' } });
+  for (const p of listed) expect(html(p), p.path).toContain(p.lang === 'hi' ? 'href="/hi/hire/"' : 'href="/hire/"');
+});
+test("Google's ownership tag appears on the home page only when set", async () => { expect(html(at('/'))).not.toContain('google-site-verification'); const p = await buildPages(content, ['en'], SITE, 'abc'); expect(html(at('/', p))).toContain('<meta name="google-site-verification" content="abc">'); expect(html(at('/resume/', p))).not.toContain('google-site-verification'); });
 test('the sitemap lists every page once and nothing else', () => {
   const urls = [...sitemap(pages, SITE).matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
   expect(urls.sort()).toEqual(listed.map(p => SITE + p.path).sort());

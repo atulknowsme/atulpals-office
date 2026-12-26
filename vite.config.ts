@@ -12,7 +12,7 @@ const LAUNCHED = process.env.LAUNCHED === '1';
 /** One template in, one finished HTML file per page out. */
 function pages(): Plugin {
   let out = '', building = false;
-  const all = () => buildPages(undefined, builtLangs(), SITE);
+  const all = () => buildPages(undefined, builtLangs(), SITE, process.env.GOOGLE_VERIFY);
   return {
     name: 'pages',
     configResolved(c) { out = c.build.outDir; building = c.command === 'build'; },

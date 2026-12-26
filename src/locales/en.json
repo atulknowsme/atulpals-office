@@ -93,8 +93,14 @@
     "label": "Cable Run playing field", "score": "Packets: {{n}}", "best": "Best: {{n}}", "up": "Up", "down": "Down", "left": "Left", "right": "Right", "start": "Start", "pause": "Pause", "again": "Play again",
     "newBest": "New best: {{n}}.", "over": "Unplugged at {{n}}. One more go?", "go": "Collect packets. Mind the walls and your own cable.", "paused": "Paused.", "how": "Arrow keys, swipe or the buttons to steer."
   },
+  "hire": {
+    "link": "Hire me", "title": "Hire a software developer in Mumbai",
+    "lead": "I'm {{name}}, known online as {{handle}}: a software developer and software engineer in {{place}}. {{intro}}",
+    "open": "What I'm open to", "skills": "What I work with", "proof": "What I have built", "how": "How I work", "start": "Start here", "mail": "Email me", "resume": "Read my résumé", "office": "Visit the office"
+  },
   "page": {
-    "homeTitle": "{{name}}: {{role}} in Mumbai", "homeText": "Search a detective's office to find out who {{name}} is: a {{role}} in Mumbai working with React, Vue and Node.js.",
+    "hireTitle": "Hire a {{role}} in Mumbai: {{name}}", "hireText": "{{name}} ({{handle}}) is a software developer and engineer in Mumbai, open to freelance contracts, SaaS MVP builds and part-time consulting.",
+    "homeTitle": "{{name}} ({{handle}}): {{role}} in Mumbai", "homeText": "Search a detective's office to find out who {{name}} is: a {{role}} in Mumbai working with React, Vue and Node.js.",
     "resumeTitle": "Résumé of {{name}}, {{role}}", "resumeText": "Experience, projects and skills of {{name}}, {{role}} in Mumbai, India. React, Vue, Node.js and financial software.",
     "projectTitle": "{{project}}, a project by {{name}}", "missingTitle": "No such file", "missingText": "This drawer is empty. The office is still open.", "toOffice": "Back to the office"
   }
