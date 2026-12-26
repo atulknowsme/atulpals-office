@@ -1,5 +1,6 @@
 /* Moving around: walking to objects, picking them up, putting them down. */
 import { app, calm } from './app.ts';
+import { count } from './count.ts';
 import { $, wait } from './dom.ts';
 import { closeComputer, computerOpen, openComputer } from './desktop.ts';
 import { t } from './i18n.ts';
@@ -64,6 +65,7 @@ export function nav(): void {
 /** A solved clue: its page flies into the case file. */
 export function find(k: Clue): void {
   if (!app.store.solve(k)) return;
+  count('clue', CLUES.indexOf(k) + 1); if (k === 'safe') count('case-closed');
   const had = document.activeElement?.id; nav(); if (had?.startsWith('go-')) $('#' + had)?.focus({ preventScroll: true });
   say(t('say.newPage', { page: t('title.' + k) })); if (calm()) return;
   const slip = document.createElement('div'), folder = $('#folder'), f = folder.getBoundingClientRect(), dx = f.left + f.width / 2 - innerWidth / 2, dy = f.top + f.height / 2 - innerHeight * .46;
@@ -121,13 +123,13 @@ export function openProject(i: number, back = 'shelf'): void {
   const v = ++app.visit; light(false); aim('shelf');
   if (isSealed(i, app.store.data)) { sfx('paper'); return show('shelf', 'kraft', sealedView(i)); }
   const wasOpen = paperOpen(); backTo = back; page = i; hidePanel(); room?.pullBox(i);
-  void walk(wasOpen ? 0 : 900).then(() => { if (v === app.visit) showPaper(i); });
+  void walk(wasOpen ? 0 : 900).then(() => { if (v === app.visit) { count('project', i + 1); showPaper(i); } });
 }
 export function closePaper(): void {
   hidePaper(); room?.pullBox(-1); page = -1; void examine(backTo);
 }
 export function turnPage(by: 1 | -1): void {
   const n = app.c.projects.length; let i = page; do i = (i + by + n) % n; while (isSealed(i, app.store.data));
-  page = i; room?.pullBox(i); showPaper(i);
+  page = i; room?.pullBox(i); count('project', i + 1); showPaper(i);
 }
 

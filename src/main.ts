@@ -5,6 +5,7 @@ import './style.css';
 import { app } from './app.ts';
 import { drawStrings, pickProblem, pressKey, pullBook, tieTo } from './clues.ts';
 import { content } from './content/index.ts';
+import { count, countVisit } from './count.ts';
 import { bindComputer, computerOpen, escapeComputer } from './desktop.ts';
 import { $ } from './dom.ts';
 import { dayNumber } from './games/sweeper-rules.ts';
@@ -17,8 +18,8 @@ import { applySound, sfx } from './sound.ts';
 
 app.lang = langFromPath(location.pathname); app.c = content[app.lang];
 await setLang(app.lang);
-loadDraft(); applySettings(); nav(); welcomeBack(); offerHindi(); bindComputer();
-whenLetterEnds(r => { if (r.kind === 'sent') { sfx('paper'); setTimeout(sfx, 450, 'pin'); } });
+loadDraft(); applySettings(); nav(); welcomeBack(); offerHindi(); bindComputer(); countVisit();
+whenLetterEnds(r => { if (r.kind !== 'fix') count(r.kind === 'sent' ? 'letter-sent' : 'letter-backup'); if (r.kind === 'sent') { sfx('paper'); setTimeout(sfx, 450, 'pin'); } });
 
 function welcomeBack(): void {
   const { got, sweep } = app.store.data; if (!got.size) return; const closed = got.has('safe');
@@ -40,7 +41,8 @@ let pressed: EventTarget | null = null;
 addEventListener('pointerdown', e => { pressed = e.target; }, true);
 document.addEventListener('click', e => {
   // Beside the panel, a full click puts it down. A drag that only ends there does not.
-  const at = e.target as Element; if (at.id === 'panel') { if (pressed === at) leave(); return; }
+  const at = e.target as Element; if (at.closest('a[href$="resume/"]')) count('resume');
+  if (at.id === 'panel') { if (pressed === at) leave(); return; }
   if (at.closest('#sheet')) { if (!at.closest('a')) finishTyping(); return; }
   const b = at.closest('button'); if (!b) return; const d = b.dataset;
   switch (b.id) {

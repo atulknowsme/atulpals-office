@@ -1,5 +1,6 @@
 /* The old computer: start-up, login, and a small desktop with windows. */
 import { app, calm } from './app.ts';
+import { count } from './count.ts';
 import { $, $$, cover, escaped, wait } from './dom.ts';
 import { cableRun } from './games/snake.ts';
 import { bugSweeper } from './games/sweeper.ts';
@@ -73,6 +74,7 @@ function openApp(k: string): void {
   const desk = $('#desk'), n = windows().length, w = document.createElement('section');
   w.className = 'win'; w.id = 'w-' + k; w.dataset.id = k; w.setAttribute('aria-label', a.name()); w.style.width = `min(${a.width}px,96%)`;
   w.innerHTML = `<div class="bar"><span>${a.name()}</span><button data-min="${k}" aria-label="${t('pc.minimise')}">_</button><button data-x="${k}" aria-label="${t('pc.close')}">✕</button></div><div class="in"></div>`; desk.append(w);
+  if (a.run) count('game', k === 'sweep' ? 1 : 2);
   const el = $('.in', w); if (a.run) a.run(el, () => computerOpen() && !document.hidden && topWindow() === w); else el.innerHTML = a.html!();
   const W = desk.clientWidth, H = desk.clientHeight;
   w.style.left = Math.max(4, Math.min(W - w.offsetWidth - 4, (W > 700 ? 150 : 4) + n * 46)) + 'px'; w.style.top = Math.max(4, Math.min(H - w.offsetHeight - 4, 24 + n * 30)) + 'px';
