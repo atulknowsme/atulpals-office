@@ -6,6 +6,8 @@ import { builtLangs } from './scripts/check-content.ts';
 import { buildPages, fill, robots, sitemap } from './scripts/pages.ts';
 
 const SITE = (process.env.SITE_URL || 'http://127.0.0.1:8787').replace(/\/$/, ''), LIVE = !!process.env.SITE_URL;
+/** Set LAUNCHED=1 only after Atul approves the launch. Until then no search engine may list the site. */
+const LAUNCHED = process.env.LAUNCHED === '1';
 
 /** One template in, one finished HTML file per page out. */
 function pages(): Plugin {
@@ -23,6 +25,7 @@ function pages(): Plugin {
       if (!building) return;
       const template = await readFile(join(out, 'index.html'), 'utf8'), list = await all();
       const files = [...list.map(p => [p.path.endsWith('.html') ? p.path : p.path + 'index.html', fill(template, p)]), ['sitemap.xml', sitemap(list, SITE)], ['robots.txt', robots(SITE, LIVE)]] as [string, string][];
+      if (!LAUNCHED) files.push(['_headers', '/*\n  X-Robots-Tag: noindex\n']);
       for (const [path, text] of files) { const file = join(out, path); await mkdir(dirname(file), { recursive: true }); await writeFile(file, text); }
     }
   };

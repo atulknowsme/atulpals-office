@@ -46,3 +46,7 @@ test('every page links to files that exist', async ({ page, request }) => {
   for (const path of ['/', '/resume/', '/projects/designlatch/', '/hi/']) { await page.goto(path); for (const u of await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('link[href],a[href],img[src],meta[property="og:image"]')].map(e => (e as HTMLLinkElement).href || (e as HTMLImageElement).src || (e as HTMLMetaElement).content))) if (u.startsWith('http://127.0.0.1')) seen.add(u.replace(/#.*/, '')); }
   expect(seen.size).toBeGreaterThan(10); for (const u of seen) expect((await request.get(u)).status(), u).toBe(200);
 });
+
+test('until launch, search engines are told to list nothing', async ({ request }) => {
+  for (const path of ['/', '/hi/', '/resume/', '/atul-pal-resume.pdf', '/img/glass.webp']) { const r = await request.get(path); expect(r.status(), path).toBe(200); expect(r.headers()['x-robots-tag'], path).toBe('noindex'); }
+});
